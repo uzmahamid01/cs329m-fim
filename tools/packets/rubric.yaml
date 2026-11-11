@@ -1,0 +1,49 @@
+# The rating questions shown in every packet. Keep in sync with docs/RUBRIC.md, which explains them.
+# `key` is the column name in the returned ratings file (fim/labels.py reads these names).
+questions:
+  - key: priority
+    title: Priority
+    headline: true
+    prompt: >-
+      You maintain a large Python codebase that depends on this package. Your team has time for only
+      a few security fixes this week. How urgently should this vulnerability be addressed?
+    scale:
+      5: "Drop everything: fix or mitigate today"
+      4: "Fix this week, ahead of most other work"
+      3: "Schedule within the normal release cycle (weeks)"
+      2: "Fix eventually, when convenient"
+      1: "Little practical risk; could reasonably be accepted"
+  - key: impact
+    title: Impact
+    prompt: If exploited, how bad is the outcome?
+    scale:
+      5: "Remote code execution or full system or data compromise"
+      4: "Significant data exposure, authentication bypass or privilege escalation"
+      3: "Limited data exposure or integrity loss, or a meaningful denial of service"
+      2: "Minor information leak, or denial of service needing unusual conditions"
+      1: "Negligible security consequence"
+  - key: exploitability
+    title: Exploitability
+    prompt: How easy is it for an attacker to trigger?
+    scale:
+      5: "Remote and unauthenticated, with no user interaction and a trivial trigger"
+      4: "Remote, but needs low privileges or a common precondition"
+      3: "Needs user interaction, specific input or moderate skill"
+      2: "Needs local access, high privileges or an unusual configuration"
+      1: "Theoretical, or very hard to exploit in practice"
+  - key: exposure
+    title: Exposure
+    prompt: Among projects that use this package, how likely are they to have the vulnerable code path active?
+    scale:
+      5: "Affects the core feature, on by default; nearly every user is exposed"
+      4: "Commonly used feature, or on by default in common setups"
+      3: "A moderately common, optional feature"
+      2: "A rarely used feature or a non-default configuration"
+      1: "Only an obscure or deprecated code path"
+  - key: confidence
+    title: Confidence
+    prompt: How confident are you in your ratings for this case, given the packet?
+    scale:
+      3: "Confident"
+      2: "Somewhat confident"
+      1: "Guessing"

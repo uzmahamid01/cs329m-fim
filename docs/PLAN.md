@@ -66,26 +66,28 @@ Votes enter as a feature. Reviewer ratings never touch the score; only the evalu
 
 ### How each signal is measured as of disclosure
 
+Signals are named as nouns, following Prof. Goju's feedback. Direction is a separate column, defined once in `fim/signals.py`.
+
 | Signal | Raw measure | Fetcher | Historical as-of? | Direction |
 | --- | --- | --- | --- | --- |
 | Severity | CVSS base score | OSV / GHSA API | Yes, fixed in advisory | Higher raises priority |
-| Reach | PyPI downloads, 30 days before disclosure | PyPI BigQuery dataset | Yes | Higher raises priority |
-| Reach | Number of dependent packages | deps.dev API | No, current snapshot only; flag it | Higher raises priority |
+| Downloads / dependents | PyPI downloads, 30 days before disclosure | PyPI BigQuery dataset | Yes | Higher raises priority |
+| Downloads / dependents | Number of dependent packages | deps.dev API | No, current snapshot only; flag it | Higher raises priority |
 | Maintainer activity | Commits in the 90 days before disclosure | Local git clone, `git log` | Yes | Lower raises priority |
 | Maintainer activity | Days since last release | PyPI JSON API upload times | Yes | Higher raises priority |
-| Security practices | Selected Scorecard checks | OpenSSF Scorecard | Partly; use nearest snapshot and flag | Weaker raises priority |
-| History | Earlier advisories for the package | OSV query, filtered by date | Yes | More raises priority |
-| Community | Net votes with explanations | Vote form export | Collected now, so hindsight applies | Higher raises priority |
+| Security practices | Mean of Code-Review, Security-Policy, Branch-Protection, Token-Permissions | OpenSSF Scorecard | Partly; use nearest snapshot and flag | Lower raises priority |
+| Vulnerability history | Earlier advisories for the package | OSV query, filtered by date | Yes | More raises priority |
+| Community votes | Net votes with explanations | Vote form export | Collected now, so hindsight applies | Higher raises priority |
 
 ### Scoring
 
-Each raw value is log-scaled if it is a count, min–max rescaled to 0–1 over all cases, and inverted when lower values raise priority. The score is a weighted sum over available features:
+By default each measure's values are rank-ordered across cases, with ties sharing the average rank. Ranks are rescaled to 0–1 and inverted when lower values raise priority. The alternative is the original rule: log-scale counts, then min–max rescale to 0–1. `fim tune` picks between them on development cases only. Weights are set per signal group and split equally across the group's measures. The score is a weighted sum over available features:
 
 ```math
 \text{score}(c) = \sum_{i} w_i \, x_i(c), \qquad \sum_i w_i = 1
 ```
 
-A missing feature is flagged on the ranked item. Whether it is filled with the median or its weight is redistributed is an open decision.
+A missing feature is flagged on the ranked item. By default its weight is redistributed over the case's available measures. A median fill is available as a config option. The rationale for every choice is in [docs/DECISIONS.md](DECISIONS.md).
 
 ### Repository layout
 
@@ -121,7 +123,7 @@ Work runs in six phases, each ending in a gate that the next phase depends on. L
 ### Phase 0: Setup
 
 - [ ] Settle the open decisions at the end of this doc (all)
-- [ ] Scaffold the repo layout, Python environment and test runner (Prototype)
+- [x] Scaffold the repo layout, Python environment and test runner (Prototype)
 - [ ] Get a GitHub token, a BigQuery project for PyPI data and confirm deps.dev and OSV access (Prototype)
 - [ ] Draft the reviewer rubric and recruit two blind reviewers (Evaluation)
 
@@ -129,18 +131,18 @@ Work runs in six phases, each ending in a gate that the next phase depends on. L
 
 Gate: `cases.csv` frozen with a split column.
 
-- [ ] Pull candidate PyPI advisories from OSV and PyVul that have a CVSS score, a fix and a GitHub repo (Research)
-- [ ] Select 40–60 cases across 20–30 projects, avoiding more than 3 cases per project (Research)
-- [ ] Assign about a third of projects to development and the rest to held-out, split by project (Evaluation)
-- [ ] Build one evidence packet per case for reviewers: advisory text, affected versions and fix, without scores (Research)
+- [x] Pull candidate PyPI advisories from OSV that have a CVSS score, a fix and a GitHub repo (`fim candidates`: 2,532 candidates across 700 projects). PyVul cross-check still to do. (Research)
+- [ ] Select 40–60 cases across 20–30 projects, avoiding more than 3 cases per project. A seeded draft of 40 cases across 28 projects is in `data/cases.draft.csv` and needs hand review before freezing. (Research)
+- [x] Assign about a third of projects to development and the rest to held-out, split by project. Done in `fim select` and enforced by `cases.validate`. (Evaluation)
+- [x] Build one evidence packet per case for reviewers: advisory text, affected versions and fix, without scores. Done in `tools/packets/`: one blind HTML packet per reviewer, with severity, advisory IDs and score-showing links removed. Rebuild after `data/cases.csv` is frozen. (Research)
 
 ### Phase 2: Signals pipeline
 
 Gate: `features.parquet` complete, with every missing value flagged.
 
-- [ ] Write one fetcher per source, each caching raw responses to `data/raw/` (Prototype)
-- [ ] Enforce the as-of-disclosure rule in `features.py`, with a test that fails on any post-disclosure data (Prototype)
-- [ ] Implement normalization, inversion and the three single-signal baselines (Prototype)
+- [x] Write one fetcher per source, each caching raw responses to `data/raw/` (Prototype). Downloads still need a BigQuery project.
+- [x] Enforce the as-of-disclosure rule in `features.py`, with a test that fails on any post-disclosure data (Prototype)
+- [x] Implement normalization (rank and log/min-max), inversion and the three single-signal baselines (Prototype)
 - [ ] Spot-check 5 cases by hand against the source websites (Research)
 
 ### Phase 3: Development labels and votes
@@ -182,8 +184,11 @@ The headline result is nDCG@10 of the combined score against blind reviewer rati
 | Element | Plan |
 | --- | --- |
 | Split | About a third of projects for development, the rest held out; no project appears in both |
-| Ground truth | Two blind reviewers rate impact, breadth of exposure and urgency per case with a shared rubric |
-| Graded relevance | Combined reviewer rating per case; the scale and how ratings combine are open decisions |
+| Ground truth | Two blind reviewers rate each case with [docs/RUBRIC.md](RUBRIC.md) (proposed): an overall Priority score plus impact, exploitability and exposure as supporting dimensions. Packets hide CVSS and every other signal. |
+| Graded relevance | Mean of the two reviewers' Priority scores (1–5); high priority = 4 or more |
+| Experiments | Primary: leakage-safe signals only (headline). Full: adds snapshot dependents, Scorecard and votes, reported separately |
+| Robustness | Ranking stability under ±25% weight changes; cases in the top 10 in 20–80% of runs are flagged unstable |
+| Case strata | 12 conflict cases (severity disagrees with other signals) + 28 representative, both in each split |
 | Compared rankings | Combined score; CVSS only; reach only; votes only; random as a floor |
 | Ablations | Combined score with each signal group removed in turn |
 | Primary metric | nDCG@10 |
@@ -241,12 +246,12 @@ The biggest risks to finishing quickly are slow human labeling and signals that 
 
 These decisions block Phase 0, so the team should settle them in one meeting.
 
-- [ ] Rubric scale (1–3 or 1–5) and how impact, breadth and urgency combine into one relevance grade
-- [ ] Threshold for counting a case as "high priority"
-- [ ] Who the two blind reviewers are; prototype builders should not rate
-- [ ] Who votes, how many voters per case and how votes are collected
-- [ ] Which Scorecard checks to use beyond Code-Review and Security-Policy
-- [ ] Missing values: fill with the median or redistribute that feature's weight
-- [ ] Final case count: 40 or 60
-- [ ] Feed technology: static HTML or a small Streamlit app
+- [ ] Rubric scale (1–3 or 1–5) and how impact, breadth and urgency combine into one relevance grade: lets do 1-5
+- [ ] Threshold for counting a case as "high priority": recs
+- [ ] Who the two blind reviewers are; prototype builders should not rate 
+- [ ] Who votes, how many voters per case and how votes are collected 
+- [ ] Which Scorecard checks to use beyond Code-Review and Security-Policy. Proposed: add Branch-Protection and Token-Permissions (`configs/settings.yaml`). Resolved the coverage gap: `fim select` now draws only cases whose repo has Scorecard data, which leans the sample toward popular projects (see DECISIONS.md).
+- [ ] Missing values: fill with the median or redistribute that feature's weight. Proposed: redistribute (default in `weights.yaml`).
+- [ ] Final case count: 40 or 60. Proposed: 40.
+- [ ] Feed technology: static HTML or a small Streamlit app. Built as static HTML (`fim feed`).
 - [ ] For the stretch goal, which open-weight model writes summaries

@@ -1,0 +1,10 @@
+{
+  "decisions": {
+    "GHSA-3r7g-wrpr-j5g4": {
+      "status": "accept",
+      "reason": "",
+      "note": ""
+    }
+  },
+  "swaps": []
+}

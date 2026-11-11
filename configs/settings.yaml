@@ -1,0 +1,9 @@
+# Pipeline settings that are not tuned. Change only by team decision (see docs/DECISIONS.md).
+scorecard_checks:          # mean of these Scorecard checks; lower mean raises priority
+  - Code-Review
+  - Security-Policy
+  - Branch-Protection
+  - Token-Permissions
+high_priority_threshold: 4.0   # relevance >= this counts as high priority (1-5 scale)
+k: 10                          # nDCG@k and top-k
+bootstrap_samples: 2000
