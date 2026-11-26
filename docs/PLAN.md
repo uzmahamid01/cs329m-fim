@@ -132,7 +132,7 @@ Work runs in six phases, each ending in a gate that the next phase depends on. L
 Gate: `cases.csv` frozen with a split column.
 
 - [x] Pull candidate PyPI advisories from OSV that have a CVSS score, a fix and a GitHub repo (`fim candidates`: 2,532 candidates across 700 projects). PyVul cross-check still to do. (Research)
-- [ ] Select 40–60 cases across 20–30 projects, avoiding more than 3 cases per project. A seeded draft of 40 cases across 28 projects is in `data/cases.draft.csv` and needs hand review before freezing. (Research)
+- [x] Select 40–60 cases across 20–30 projects, avoiding more than 3 cases per project. Frozen Nov 17: 40 cases across 33 projects in `data/cases.csv`. The team review replaced 10 cases, and affected ranges and fixed versions now come from the advisories, every branch included. (Research)
 - [x] Assign about a third of projects to development and the rest to held-out, split by project. Done in `fim select` and enforced by `cases.validate`. (Evaluation)
 - [x] Build one evidence packet per case for reviewers: advisory text, affected versions and fix, without scores. Done in `tools/packets/`: one blind HTML packet per reviewer, with severity, advisory IDs and score-showing links removed. Rebuild after `data/cases.csv` is frozen. (Research)
 

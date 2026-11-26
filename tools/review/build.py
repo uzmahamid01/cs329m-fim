@@ -58,7 +58,8 @@ def main() -> None:
             "flags": flags(row, draft, adv["details"], feats[feats.case_id == row.case_id]),
         })
 
-    cand_ids = {o["osv_id"] for opts in options.values() for o in opts}
+    # Every unused pool case, so a replacement chosen outside the 6 suggestions still shows its details.
+    cand_ids = {o["osv_id"] for opts in options.values() for o in opts} | (set(pool.osv_id) - set(draft.osv_id))
     cfeats = candidate_features(pool, cand_ids)  # rows keyed by the pool's own case_id
     candidates = {}
     for _, r in pool[pool.osv_id.isin(cand_ids)].iterrows():

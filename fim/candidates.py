@@ -14,6 +14,31 @@ EARLIEST = pd.Timestamp("2018-01-01", tz="UTC")  # git history and PyPI download
 LATEST = pd.Timestamp("2025-06-30", tz="UTC")  # old enough that fixes and history have settled
 
 
+def version_fields(v: dict, package: str) -> dict:
+    """`affected` keeps every release branch with its lower bound ("<1.45.1; >=2.0.0a1, <2.8.0"), and
+    `fixed_version` lists every fix, lowest first ("1.45.1, 2.8.0"), straight from the advisory.
+    (The first version stored only "< last fix", which dropped lower bounds and other branches.)"""
+    return {"affected": osv.affected_text(osv.version_ranges(v, package)),
+            "fixed_version": ", ".join(osv.fixed_versions(v, package))}
+
+
+def refresh_versions(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Recompute `affected` and `fixed_version` for an existing case or candidate file from OSV."""
+    df = df.copy()
+    changed = 0
+    for i, r in df.iterrows():
+        v = osv.vuln(r.osv_id)
+        if not v:
+            continue
+        new = version_fields(v, r.package)
+        if not new["fixed_version"]:
+            continue
+        if (str(r.affected), str(r.fixed_version)) != (new["affected"], new["fixed_version"]):
+            changed += 1
+        df.at[i, "affected"], df.at[i, "fixed_version"] = new["affected"], new["fixed_version"]
+    return df, changed
+
+
 def candidates(records: list[dict] | None = None) -> pd.DataFrame:
     """One row per distinct bug: has a CVSS vector, a fixed version and a GitHub repo, disclosed in range."""
     records = records if records is not None else osv.pypi_dump()
@@ -41,7 +66,7 @@ def candidates(records: list[dict] | None = None) -> pd.DataFrame:
             rows.append({
                 "osv_id": v["id"], "cve": cves[0] if cves else "", "package": pkg.lower(),
                 "repo_url": repo, "disclosure_date": disclosed.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "affected": f"< {fixed[-1]}", "fixed_version": fixed[-1], "cvss": cvss, "cvss_version": kind,
+                **version_fields(v, pkg), "cvss": cvss, "cvss_version": kind,
                 "aliases": "|".join(sorted(osv.alias_group(v))), "summary": (v.get("summary") or "")[:160],
             })
             break

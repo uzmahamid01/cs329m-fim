@@ -60,25 +60,25 @@ This README walks through how the repository works today, from raw data to the f
 
 ## 2. Where things stand
 
-*As of November 10, 2026. Details and checkboxes are in [docs/PLAN.md](docs/PLAN.md).*
+*As of November 17, 2026. Details and checkboxes are in [docs/PLAN.md](docs/PLAN.md).*
 
 | Phase | What it covers | Status |
 | --- | --- | --- |
 | 0. Setup | Repo, environment, data access, rubric | ✅ Code and data access done · ✅ Rubric drafted · ⬜ Reviewers not recruited |
-| 1. Cases | Pick and freeze the case list | ✅ 2,532 candidates → 40-case draft · 🟡 Team review page live · ⬜ `data/cases.csv` not frozen |
-| 2. Signals | Collect every signal, as of disclosure | ✅ All signals collected for the draft · ⬜ Hand spot-check of 5 cases |
-| 3. Labels and votes | Expert ratings and community votes | ✅ Blind reviewer packets built · ⬜ Pilot, ratings and votes not started |
+| 1. Cases | Pick and freeze the case list | ✅ Team-reviewed and frozen: `data/cases.csv` (10 cases replaced, version ranges from the advisories) |
+| 2. Signals | Collect every signal, as of disclosure | ✅ All signals collected for the frozen list, none missing · ⬜ Hand spot-check of 5 cases |
+| 3. Labels and votes | Expert ratings and community votes | ✅ Blind reviewer packets built from the frozen list · ⬜ Pilot, ratings and votes not started |
 | 4. Weights | Tune on development cases, then freeze | ✅ Code ready (`fim tune`) · ⬜ Waiting for development ratings |
 | 5. Held-out evaluation | The final comparison | ✅ Code ready (`fim evaluate`, `fim stability`) · ⬜ Waiting for ratings |
 | 6. Feed and write-up | Ranked page, report, slides | ✅ Ranked feed · ⬜ Report and slides |
 
-**In short:** the software is essentially complete. What's left is human work: freezing the case list, collecting ratings and writing up.
+**In short:** the software is complete and the case list is frozen. What's left is human work: collecting ratings and writing up.
 
-**Current numbers (draft):**
-- 40 cases from 32 projects, all with every signal (one dependents count missing).
+**Current numbers (frozen list):**
+- 40 cases from 33 projects, every signal present for every case.
 - 14 development cases and 26 held-out cases.
 - 12 cases chosen on purpose because their signals disagree.
-- 51 automated tests, all passing.
+- 55 automated tests, all passing.
 
 ---
 
@@ -149,12 +149,13 @@ cs329m-fim/
 │       ├── redact.py               removes CVSS, severity words and advisory IDs from the text
 │       └── collect.py              returned sheets → data/labels/ (held-out sealed)
 │
-├── tests/                       51 automated checks; run with `pytest`
+├── tests/                       55 automated checks; run with `pytest`
 │   ├── test_score.py            normalizing, weighting, baselines, noun-only names
 │   ├── test_evaluate.py         nDCG, kappa, bootstrap, comparison table
 │   ├── test_guardrails.py       no leakage, sealed labels, project-disjoint splits
 │   ├── test_views_stability.py  leakage-safe view, stability analysis, conflict draw
-│   └── test_packets.py          redaction, fix links, rating collection and routing
+│   ├── test_packets.py          redaction, fix links, rating collection and routing
+│   └── test_versions.py         affected ranges and fixed versions from advisories
 │
 ├── data/                        ── PRODUCED BY THE PIPELINE ──
 │   ├── candidates.csv           every usable PyPI advisory found in OSV (2,532)
@@ -240,7 +241,7 @@ These rules protect the result, and code enforces each one, so nobody has to rem
 cd cs329m-fim
 uv venv .venv && uv pip install -p .venv -e ".[dev,bigquery]"
 source .venv/bin/activate
-pytest                                     # 51 checks should pass
+pytest                                     # 55 checks should pass
 ```
 
 Download counts come from Google BigQuery's free tier: `gcloud auth application-default login`, then `export FIM_BQ_PROJECT=<your project id>`. Without it, put counts in `data/labels/downloads_manual.csv`. Setting `GITHUB_TOKEN` avoids rate limits.

@@ -1,18 +1,18 @@
-# Combined-score configuration. NOT FROZEN YET.
-# `fim tune` overwrites this with the best development setting. Commit it, then run
-#   git tag weights-frozen
-# Held-out labels stay sealed until that tag exists and this file matches it.
-normalization: rank        # rank | minmax
-missing: redistribute      # redistribute | median
-weights:                   # per signal group; split equally across the group's measures
-  severity: 1
+# Chosen by `fim tune` on development cases: severity-heavy.
+# Freeze: git add configs/weights.yaml && git commit -m 'Freeze weights' && git tag weights-frozen
+normalization: rank
+missing: redistribute
+weights:
+  severity: 3
   reach: 1
   maintainer_activity: 1
   security_practices: 1
   vulnerability_history: 1
-  community_votes: 1     # used only in the "full" view; the primary view drops non-historical measures
-stability:               # frozen with the weights, before held-out ratings are opened
-  perturbation: 0.25     # each group weight x Uniform(0.75, 1.25)
+  community_votes: 1
+stability:
+  perturbation: 0.25
   samples: 1000
-  unstable_band: [0.2, 0.8]  # in the top k in 20-80% of runs -> flagged unstable
+  unstable_band:
+  - 0.2
+  - 0.8
   seed: 0

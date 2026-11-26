@@ -1,4 +1,6 @@
-# Reviewer Rubric (Proposed)
+# Reviewer Rubric
+
+**Status: frozen on November 17, 2026, after the 5-case pilot.** The pilot's two gaps of 2 or more points led to three clarifications, marked "(pilot)" below. Change nothing from here on: the full round must use this text, which matches [tools/packets/rubric.yaml](../tools/packets/rubric.yaml).
 
 ## Why the rubric looks like this
 
@@ -14,6 +16,7 @@ Reviewers will still recognize famous packages like `redis` or `aiohttp`, and th
 
 - Two independent reviewers per case, with some security or open-source maintenance experience, such as classmates, TAs or open-source contributors.
 - Reviewers work independently and do not discuss cases until all ratings are submitted.
+- Reviewers don't use AI assistants or search engines: we want their own judgment. (pilot)
 
 ## What reviewers see (the evidence packet)
 
@@ -34,7 +37,9 @@ Each question uses a 1–5 scale. Reviewers should use the full scale: across th
 
 ### Q1. Priority (headline grade, used for nDCG)
 
-> *You maintain a large Python codebase that depends on this package. Your team has time for only a few security fixes this week. How urgently should this vulnerability be addressed?*
+> *You maintain a large Python codebase that depends on this package. Your team has time for only a few security fixes this week. How urgently should this vulnerability be addressed? If the package is a tool, such as a compiler, picture the projects built with it. Weigh how bad it would be (Impact) against how likely your project is to be affected (Exposure).*
+
+(pilot) The last two sentences were added because the two pilot reviewers rated a Vyper compiler bug Priority 3 and 5. Both agreed it was severe; they disagreed on how much a rare code pattern should lower urgency, and the "codebase that depends on this package" framing fits a compiler poorly.
 
 | Score | Anchor |
 | --- | --- |
@@ -46,14 +51,16 @@ Each question uses a 1–5 scale. Reviewers should use the full scale: across th
 
 ### Q2. Impact
 
-> *If exploited, how bad is the outcome?*
+> *If exploited, how bad is the outcome? Rate the direct outcome of this bug, not follow-on attacks it might help with later.*
 
 | Score | Anchor |
 | --- | --- |
 | 5 | Remote code execution or full system or data compromise |
-| 4 | Significant data exposure, authentication bypass or privilege escalation |
+| 4 | Significant data exposure, authentication bypass (e.g. logging in as someone else) or privilege escalation |
 | 3 | Limited data exposure or integrity loss, or a meaningful denial of service |
-| 2 | Minor information leak, or denial of service needing unusual conditions |
+| 2 | Minor information leak (e.g. learning which usernames exist), or denial of service needing unusual conditions |
+
+(pilot) The "direct outcome" sentence and the two examples were added because the pilot reviewers rated a username-enumeration bug Impact 5 and 2. The anchors didn't say whether to count what an attacker could do next.
 | 1 | Negligible security consequence |
 
 ### Q3. Exploitability
@@ -84,9 +91,9 @@ Each question uses a 1–5 scale. Reviewers should use the full scale: across th
 
 How confident are you in the ratings above, given the packet? 3 = confident, 2 = somewhat, 1 = guessing. Cases with low confidence from both reviewers are reported separately, and their packets are improved after the pilot.
 
-### Q6. Notes (free text, one or two sentences)
+### Q6. Notes (free text, one or two sentences, for every case)
 
-What drove your Priority rating? These notes are the raw material for the disagreement analysis.
+What drove your Priority rating? These notes are the raw material for the disagreement analysis. (pilot) The packet now asks for a note on every case, because one pilot sheet came back with no notes, which left its gaps unexplained.
 
 ## How ratings become ground truth
 
@@ -123,8 +130,8 @@ These are reported as supplementary evidence: how often each ranking picks the s
 
 ## Pilot checklist (5 development cases)
 
-- [ ] Both reviewers rate the same 5 development cases.
-- [ ] Compare Priority scores. Any gap of 2 or more points: discuss what the anchors failed to pin down, then reword them.
-- [ ] Check that the packets were enough: no case should get confidence 1 from both reviewers.
-- [ ] Freeze the rubric text and record the date here before full rating starts.
-- [ ] Throw away the pilot ratings and re-rate those 5 cases with the final rubric.
+- [x] Both reviewers rate the same 5 development cases. (R1 rated 4; XMPB had no Priority.)
+- [x] Compare scores. Gaps of 2 or more: U7E7 Impact (5 vs 2) and JZGJ Priority (3 vs 5). The anchors were reworded for both (see Q1 and Q2).
+- [x] Check that the packets were enough: no case got confidence 1 from both reviewers.
+- [x] Freeze the rubric text and record the date: **November 17, 2026**.
+- [ ] Throw away the pilot ratings and re-rate those 5 cases with the final rubric. The pilot ratings sit in `data/labels/pilot/`, which the pipeline never reads. The full round includes all 5 cases again.

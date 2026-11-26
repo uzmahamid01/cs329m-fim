@@ -31,11 +31,14 @@ def package_description(package: str) -> str:
     return ((pypi.project(package) or {}).get("info") or {}).get("summary") or ""
 
 
-def fixed_on_pypi(package: str, version: str) -> bool:
-    """False when the fixed version is not a PyPI release, which usually means the advisory
-    belongs to another distribution (a C library, a server app) with the same name."""
+def fixed_on_pypi(package: str, versions: str) -> bool:
+    """False when any listed fixed version ("1.45.1, 2.8.0") is not a PyPI release, which usually means
+    the advisory belongs to another distribution (a C library, a server app) with the same name."""
     proj = pypi.project(package) or {}
-    return not (version and proj and version not in proj.get("releases", {}))
+    if not proj:
+        return True
+    releases = proj.get("releases", {})
+    return all(v in releases for v in (s.strip() for s in str(versions).split(",")) if v)
 
 
 @lru_cache(maxsize=1)

@@ -1,0 +1,41 @@
+case_id,osv_id,cve,package,repo_url,disclosure_date,affected,fixed_version,project,split,stratum
+C001,GHSA-375g-39jq-vq7m,CVE-2024-26134,cbor2,https://github.com/agronholm/cbor2,2024-02-19T23:15:07Z,">=5.5.1, <5.6.2",5.6.2,agronholm/cbor2,dev,representative
+C002,GHSA-7pq5-qcp6-mcww,CVE-2025-24372,ckan,https://github.com/ckan/ckan,2025-02-05T17:41:33Z,"<2.10.7; >=2.11.0, <2.11.2","2.10.7, 2.11.2",ckan/ckan,dev,representative
+C003,GHSA-9hcr-9hcv-x6pv,CVE-2023-29005,flask-appbuilder,https://github.com/dpgaspar/Flask-AppBuilder,2023-04-10T16:37:40Z,<4.3.0,4.3.0,dpgaspar/flask-appbuilder,dev,representative
+C004,GHSA-p8q5-cvwx-wvwp,CVE-2025-24023,flask-appbuilder,https://github.com/dpgaspar/Flask-AppBuilder,2025-03-03T15:26:03Z,<4.5.3,4.5.3,dpgaspar/flask-appbuilder,dev,conflict
+C005,GHSA-v65g-f3cj-fjp4,CVE-2022-1930,eth-account,https://github.com/ethereum/eth-account,2022-08-22T19:15:00Z,<0.5.9,0.5.9,ethereum/eth-account,dev,representative
+C006,GHSA-pg75-v6fp-8q59,CVE-2023-38200,keylime,https://github.com/keylime/keylime,2023-08-01T20:16:29Z,<7.4.0,7.4.0,keylime/keylime,dev,representative
+C007,GHSA-mg3v-6m49-jhp3,CVE-2024-42353,webob,https://github.com/Pylons/webob,2024-08-14T17:48:06Z,<1.8.8,1.8.8,pylons/webob,dev,representative
+C008,GHSA-jvp9-phwp-p738,CVE-2022-43171,lief,https://github.com/lief-project/LIEF,2022-11-17T23:15:00Z,<0.12.3,0.12.3,lief-project/lief,dev,representative
+C009,GHSA-m87m-mmvp-v9qm,CVE-2024-5629,pymongo,https://github.com/mongodb/mongo-python-driver,2024-06-05T15:15:12Z,<4.6.3,4.6.3,mongodb/mongo-python-driver,dev,conflict
+C010,GHSA-8jxq-75rw-fhj9,CVE-2018-8097,eve,https://github.com/pyeve/eve,2018-07-12T20:29:35Z,<0.7.5,0.7.5,pyeve/eve,dev,conflict
+C011,GHSA-mgv8-gggw-mrg6,CVE-2023-30837,vyper,https://github.com/vyperlang/vyper,2023-05-05T22:22:23Z,<0.3.8,0.3.8,vyperlang/vyper,dev,representative
+C012,GHSA-h33q-mhmp-8p67,CVE-2025-27104,vyper,https://github.com/vyperlang/vyper,2025-02-21T22:15:13Z,<0.4.1,0.4.1,vyperlang/vyper,dev,conflict
+C013,GHSA-3r7g-wrpr-j5g4,CVE-2022-24857,django-mfa3,https://github.com/xi/django-mfa3,2022-04-15T19:15:00Z,<0.5.0,0.5.0,xi/django-mfa3,dev,representative
+C014,GHSA-j4v3-wwwx-5gqv,CVE-2024-11404,django-filer,https://github.com/django-cms/django-filer,2024-11-20T12:15:18Z,<3.3.0,3.3.0,django-cms/django-filer,dev,representative
+C015,GHSA-pr2m-px7j-xg65,CVE-2024-27305,aiosmtpd,https://github.com/aio-libs/aiosmtpd,2024-03-12T21:15:58Z,<1.4.5,1.4.5,aio-libs/aiosmtpd,heldout,representative
+C016,GHSA-v4f4-23wc-99mh,CVE-2023-31543,pipreqs,https://github.com/bndr/pipreqs,2023-06-30T20:15:09Z,">=0.3.0, <0.4.12",0.4.12,bndr/pipreqs,heldout,conflict
+C017,GHSA-vcf6-3wv2-5vcr,CVE-2023-29247,apache-airflow,https://github.com/apache/airflow,2023-05-08T10:15:09Z,<2.6.0,2.6.0,apache/airflow,heldout,conflict
+C018,GHSA-5357-c2jx-v7qh,CVE-2024-37568,authlib,https://github.com/lepture/authlib,2024-06-09T19:15:52Z,<1.3.1,1.3.1,lepture/authlib,heldout,representative
+C019,GHSA-q4xr-rc97-m4xx,CVE-2021-23727,celery,https://github.com/celery/celery,2021-12-29T17:15:00Z,<5.2.2,5.2.2,celery/celery,heldout,representative
+C020,GHSA-j4g3-3q8x-jxqp,,dbt-core,https://github.com/dbt-labs/dbt-core,2023-12-08T15:38:37Z,">=1.7.0, <1.7.3",1.7.3,dbt-labs/dbt-core,heldout,representative
+C021,GHSA-p3f3-5ccg-83xq,CVE-2024-40637,dbt-core,https://github.com/dbt-labs/dbt-core,2024-07-16T23:15:24Z,">=1.6.0, <1.6.14; >=1.7.0, <1.7.14","1.6.14, 1.7.14",dbt-labs/dbt-core,heldout,conflict
+C022,GHSA-gw84-84pc-xp82,CVE-2024-21520,djangorestframework,https://github.com/encode/django-rest-framework,2024-06-26T05:15:50Z,<3.15.2,3.15.2,encode/django-rest-framework,heldout,representative
+C023,GHSA-27mf-ghqm-j3j8,CVE-2024-52303,aiohttp,https://github.com/aio-libs/aiohttp,2024-11-18T20:15:06Z,">=3.10.6, <3.10.11",3.10.11,aio-libs/aiohttp,heldout,representative
+C024,GHSA-29pr-6jr8-q5jm,CVE-2023-28117,sentry-sdk,https://github.com/getsentry/sentry-python,2023-03-21T22:31:19Z,<1.14.0,1.14.0,getsentry/sentry-python,heldout,representative
+C025,GHSA-g92j-qhmh-64v2,CVE-2024-40647,sentry-sdk,https://github.com/getsentry/sentry-python,2024-07-18T17:15:05Z,"<1.45.1; >=2.0.0a1, <2.8.0","1.45.1, 2.8.0",getsentry/sentry-python,heldout,conflict
+C026,GHSA-4jcv-vp96-94xr,CVE-2024-24759,mindsdb,https://github.com/mindsdb/mindsdb,2024-09-05T16:37:56Z,<23.12.4.2,23.12.4.2,mindsdb/mindsdb,heldout,representative
+C027,GHSA-v6g6-3cm3-vf6c,CVE-2024-45850,mindsdb,https://github.com/mindsdb/mindsdb,2024-09-12T13:15:13Z,">=23.10.5.0, <24.7.4.1",24.7.4.1,mindsdb/mindsdb,heldout,representative
+C028,GHSA-jx8f-cpx7-fv47,CVE-2022-21822,nvflare,https://github.com/NVIDIA/NVFlare,2022-03-17T21:15:00Z,<2.0.16,2.0.16,nvidia/nvflare,heldout,representative
+C029,GHSA-6qv6-q77g-7qm6,CVE-2022-34668,nvflare,https://github.com/NVIDIA/NVFlare,2022-08-29T03:15:00Z,<2.1.4,2.1.4,nvidia/nvflare,heldout,conflict
+C030,GHSA-7c4h-w765-6pwg,CVE-2018-1000167,suricata-update,https://github.com/OISF/suricata-update,2018-04-18T19:29:00Z,<1.0.0b1,1.0.0b1,oisf/suricata-update,heldout,conflict
+C031,GHSA-2cvf-r9jm-4qm9,CVE-2019-3830,ceilometer,https://github.com/openstack/ceilometer,2019-03-26T18:29:00Z,<12.0.0.0rc1,12.0.0.0rc1,openstack/ceilometer,heldout,representative
+C032,GHSA-8h22-6qwx-q4w9,CVE-2024-47211,ironic,https://github.com/openstack/ironic,2024-10-04T18:15:08Z,"<=21.4.3; >=22.0.0, <23.0.3; >=23.1.0, <24.1.3; >=25.0.0, <26.1.1","23.0.3, 24.1.3, 26.1.1",openstack/ironic,heldout,representative
+C033,GHSA-w446-h7vg-wv3p,CVE-2022-3277,neutron,https://github.com/openstack/neutron,2023-03-06T23:15:00Z,"<18.6.0; >=19.0.0.0rc1, <19.5.0; >=20.0.0.0rc1, <20.3.0","18.6.0, 19.5.0, 20.3.0",openstack/neutron,heldout,representative
+C034,GHSA-22jr-vc7j-g762,CVE-2020-10571,psd-tools,https://github.com/psd-tools/psd-tools,2020-03-16T22:46:19Z,">=1.8.37, <1.9.4",1.9.4,psd-tools/psd-tools,heldout,representative
+C035,GHSA-wgjv-9j3q-jhg8,CVE-2024-34083,aiosmtpd,https://github.com/aio-libs/aiosmtpd,2024-05-18T19:15:49Z,<1.4.6,1.4.6,aio-libs/aiosmtpd,heldout,representative
+C036,GHSA-98vv-pw6r-q6q4,CVE-2021-23437,pillow,https://github.com/python-pillow/Pillow,2021-09-03T16:15:00Z,">=5.2.0, <8.3.2",8.3.2,python-pillow/pillow,heldout,representative
+C037,GHSA-vw27-fwjf-5qxm,CVE-2021-41146,qutebrowser,https://github.com/qutebrowser/qutebrowser,2021-10-21T18:15:00Z,">=1.7.0, <2.4.0",2.4.0,qutebrowser/qutebrowser,heldout,conflict
+C038,GHSA-p69g-f978-xxv9,CVE-2018-1000843,luigi,https://github.com/spotify/luigi,2018-12-20T22:01:39Z,<2.8.0,2.8.0,spotify/luigi,heldout,representative
+C039,GHSA-836c-xg97-8p4h,CVE-2020-27197,libtaxii,https://github.com/TAXIIProject/libtaxii,2020-10-17T20:15:00Z,<1.1.118,1.1.118,taxiiproject/libtaxii,heldout,representative
+C040,GHSA-xr2c-5w89-63pv,CVE-2022-26184,poetry,https://github.com/python-poetry/poetry-core,2022-03-21T22:15:00Z,<1.1.9,1.1.9,python-poetry/poetry-core,heldout,conflict

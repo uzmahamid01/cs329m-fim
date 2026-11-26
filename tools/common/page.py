@@ -18,7 +18,9 @@ def build(template: Path, data: dict, out: Path) -> Path:
     for marker in ("/*__MARKDOWN_JS__*/", "/*__DATA__*/null"):
         if marker not in page:
             raise ValueError(f"{template.name} is missing the {marker} marker")
-    blob = json.dumps(data, default=str).replace("</", "<\\/")  # keep "</script>" out of the JSON
+    # Escape every "<" so advisory text such as "</script>" or "<!--" can never end or confuse the
+    # <script type="application/json"> block. < is valid JSON and parses back to "<".
+    blob = json.dumps(data, default=str).replace("<", "\\u003c")
     page = page.replace("/*__MARKDOWN_JS__*/", (HERE / "markdown.js").read_text()).replace("/*__DATA__*/null", blob)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)

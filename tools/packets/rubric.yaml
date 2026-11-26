@@ -7,6 +7,8 @@ questions:
     prompt: >-
       You maintain a large Python codebase that depends on this package. Your team has time for only
       a few security fixes this week. How urgently should this vulnerability be addressed?
+      If the package is a tool, such as a compiler, picture the projects built with it.
+      Weigh how bad it would be (Impact) against how likely your project is to be affected (Exposure).
     scale:
       5: "Drop everything: fix or mitigate today"
       4: "Fix this week, ahead of most other work"
@@ -15,12 +17,14 @@ questions:
       1: "Little practical risk; could reasonably be accepted"
   - key: impact
     title: Impact
-    prompt: If exploited, how bad is the outcome?
+    prompt: >-
+      If exploited, how bad is the outcome? Rate the direct outcome of this bug, not follow-on
+      attacks it might help with later.
     scale:
       5: "Remote code execution or full system or data compromise"
-      4: "Significant data exposure, authentication bypass or privilege escalation"
+      4: "Significant data exposure, authentication bypass (e.g. logging in as someone else) or privilege escalation"
       3: "Limited data exposure or integrity loss, or a meaningful denial of service"
-      2: "Minor information leak, or denial of service needing unusual conditions"
+      2: "Minor information leak (e.g. learning which usernames exist), or denial of service needing unusual conditions"
       1: "Negligible security consequence"
   - key: exploitability
     title: Exploitability

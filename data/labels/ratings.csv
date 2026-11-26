@@ -1,0 +1,29 @@
+case_id,reviewer,priority,impact,exploitability,exposure,confidence,notes
+C001,R1,3,3,3,5,2,"Buffer overflow in cbor2.loads() can crash a service on a ~131KB payload, though the advisory only reproduced a DoS crash on a memory-constrained aarch64 system."
+C001,R2,3,3,4,4,2,"A long string crashes the C decoder, so any service that decodes untrusted CBOR can be knocked over with one request."
+C002,R1,4,4,3,4,3,Stored XSS via default profile/group image uploads can escalate a regular registered user to admin privileges if an administrator views the file.
+C002,R2,3,4,3,4,2,"Stored XSS from a registered user can escalate privileges when an admin opens the file, and profile image uploads are a standard feature."
+C003,R1,3,3,4,4,3,"Lack of login rate limiting on default DB auth enables credential brute-forcing, though many production setups mitigate this at a reverse proxy or use SSO."
+C003,R2,2,3,4,4,3,"Missing login rate limiting enables password guessing on the default auth backend, but proxies often cover this and the fix is an opt-in setting."
+C004,R1,2,2,4,4,3,"Timing-based username enumeration is easy to trigger on default DB auth setups, but its direct security impact is minor."
+C004,R2,2,2,4,4,3,"Username enumeration by login timing is a minor leak; DB auth is the default, so exposure is broad but the outcome is small."
+C005,R1,3,3,3,3,3,"Exponential ReDoS can cause meaningful CPU exhaustion, though it only triggers when untrusted input reaches the optional EIP-712 encode_structured_data method."
+C005,R2,2,3,3,3,2,Exponential ReDoS in EIP-712 encoding can hang a worker when a service encodes typed data supplied by users.
+C006,R1,4,3,5,5,3,"Holding open a single unauthenticated TLS connection completely blocks the core Keylime registrar, making this a trivially exploitable DoS."
+C006,R2,4,3,5,5,3,"One idle connection blocks the registrar for every agent, a trivial unauthenticated DoS on security infrastructure, though existing verification keeps running."
+C007,R1,2,2,3,4,3,"Redirect normalization is a common WebOb code path, but the direct impact of an open redirect is minor and exploitation requires user interaction."
+C007,R2,2,2,3,3,3,"An open redirect only helps phishing, and the trigger needs a redirect built from the request path."
+C008,R1,3,3,3,3,2,"A heap buffer overflow in LIEF's Mach-O parser causes DoS on crafted binaries, moderated by affecting only the Mach-O format and typical offline/sandboxed LIEF usage."
+C008,R2,3,3,3,3,2,A heap overflow in Mach-O parsing matters for analysis pipelines that parse hostile binaries by design.
+C009,R1,2,2,2,2,3,"An out-of-bounds read in the BSON decoder only leaks small adjacent memory snippets via exceptions, and most PyMongo apps only parse BSON from a trusted MongoDB server."
+C009,R2,2,2,3,2,2,"An out-of-bounds read in the bson C extension leaks at most a byte through an exception and needs untrusted BSON input, which is uncommon."
+C010,R1,5,5,5,5,3,"Trivial remote code execution via code injection in the core, default-enabled MongoDB 'where' query parameter demands immediate patching."
+C010,R2,5,5,5,5,3,"Unauthenticated code execution through the where query parameter, which is on by default for every Mongo-backed endpoint."
+C011,R1,2,5,4,1,3,"Storage allocator overflow can cause complete smart contract takeover, but almost no real contracts declare fixed-size arrays large enough to wrap 2^256 storage slots."
+C011,R2,3,4,3,2,2,"Storage overflow can overwrite owner variables, but only contracts that declare enormous storage arrays are affected."
+C012,R1,1,3,1,1,3,"Double evaluation in a for-loop iterator can cause subtle contract logic bugs, but it only triggers on an extremely rare if-expression pattern over static arrays with loop side effects."
+C012,R2,2,2,2,1,3,"A silent miscompilation, but it repeats reads only and needs an unusual if-expression in a loop iterator, so checking contracts for the pattern is enough for now."
+C013,R1,4,4,4,4,3,Bypassing MFA via Django's default admin login route is a high-severity auth bypass affecting a very common Django setup.
+C013,R2,4,4,4,4,3,"MFA bypass through the stock Django admin login, which most projects enable; the attacker still needs a password, but stopping a stolen password is the job MFA exists for, and staff accounts are the ones exposed."
+C014,R1,4,4,3,5,2,Unrestricted dangerous file uploads leading to stored XSS directly affect the core upload functionality of django-filer.
+C014,R2,3,3,3,4,2,"Uploading a dangerous file type yields stored XSS in the file manager, which can hit higher-privileged staff who browse uploads."

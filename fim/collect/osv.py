@@ -10,6 +10,7 @@ import zipfile
 import pandas as pd
 import requests
 from cvss import CVSS2, CVSS3, CVSS4
+from packaging.version import InvalidVersion, Version
 
 from fim import http, paths
 
@@ -83,14 +84,56 @@ def prior_advisories(package: str, before: pd.Timestamp, exclude: set[str]) -> i
     return len(seen)
 
 
-def fixed_versions(v: dict, package: str) -> list[str]:
+def _canon(name: str) -> str:
+    """PyPI name normalization (PEP 503): case and runs of - _ . don't matter."""
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def _vkey(v: str):
+    try:
+        return (0, Version(v))
+    except InvalidVersion:
+        return (1, v)
+
+
+def version_ranges(v: dict, package: str) -> list[tuple[str | None, str | None, str | None]]:
+    """Every affected range for `package`, as (introduced, fixed, last_affected) tuples, read from the
+    advisory's ECOSYSTEM ranges. One advisory often has several release branches, each with its own
+    lower bound and fix (e.g. sentry-sdk: <1.45.1 and >=2.0.0a1,<2.8.0); all of them are kept."""
     out = []
     for aff in v.get("affected", []):
-        if aff.get("package", {}).get("name", "").lower() != package.lower():
+        if _canon(aff.get("package", {}).get("name", "")) != _canon(package):
             continue
         for r in aff.get("ranges", []):
-            out += [e["fixed"] for e in r.get("events", []) if "fixed" in e]
-    return out
+            if r.get("type") != "ECOSYSTEM":
+                continue
+            intro, is_open = None, False  # events come in order: introduced, then fixed or last_affected
+            for e in r.get("events", []):
+                if "introduced" in e:
+                    intro, is_open = (None if e["introduced"] == "0" else e["introduced"]), True
+                elif "fixed" in e:
+                    out.append((intro, e["fixed"], None))
+                    is_open = False
+                elif "last_affected" in e:
+                    out.append((intro, None, e["last_affected"]))
+                    is_open = False
+            if is_open:
+                out.append((intro, None, None))  # introduced but never fixed
+    return sorted(set(out), key=lambda t: _vkey(t[1] or t[2] or t[0] or ""))
+
+
+def fixed_versions(v: dict, package: str) -> list[str]:
+    """Every fixed version for `package`, lowest first, one per release branch."""
+    return sorted({f for _, f, _ in version_ranges(v, package) if f}, key=_vkey)
+
+
+def affected_text(ranges: list[tuple[str | None, str | None, str | None]]) -> str:
+    """Human-readable ranges, e.g. "<1.45.1; >=2.0.0a1, <2.8.0"."""
+    parts = []
+    for intro, fixed, last in ranges:
+        bits = ([f">={intro}"] if intro else []) + ([f"<{fixed}"] if fixed else []) + ([f"<={last}"] if last else [])
+        parts.append(", ".join(bits) or "all versions")
+    return "; ".join(parts)
 
 
 def github_repo(v: dict) -> str | None:

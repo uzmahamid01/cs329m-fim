@@ -83,6 +83,18 @@ def cmd_stratify(args):
           f"Rerun `fim --cases data/cases.draft.csv features`, review by hand, then copy to data/cases.csv.")
 
 
+def cmd_versions(args):
+    """Rewrite affected ranges and fixed versions in case files from the advisories (all branches)."""
+    from fim import candidates
+
+    for f in args.files:
+        path = Path(f)
+        df = pd.read_csv(path, dtype=str).fillna("")
+        df, changed = candidates.refresh_versions(df)
+        df.to_csv(path, index=False)
+        print(f"{path}: {changed} of {len(df)} rows updated")
+
+
 def cmd_features(args):
     cases = _cases(args)
     settings = _yaml("settings.yaml")
@@ -218,6 +230,9 @@ def main(argv=None):
     t.add_argument("--conflict", type=int, default=12, help="number of high-conflict cases")
     t.add_argument("--per-project", type=int, default=2)
     t.set_defaults(fn=cmd_stratify)
+    vs = sub.add_parser("versions", help="rewrite affected ranges and fixed versions in case files from OSV")
+    vs.add_argument("files", nargs="+")
+    vs.set_defaults(fn=cmd_versions)
     sub.add_parser("features", help="collect every signal into data/features.parquet").set_defaults(fn=cmd_features)
     sub.add_parser("tune", help="choose weights on development cases").set_defaults(fn=cmd_tune)
     e = sub.add_parser("evaluate", help="compare combined score vs baselines and ablations (both views)")

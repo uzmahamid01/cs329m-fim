@@ -225,6 +225,8 @@ kbd{font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);bor
 const DATA = JSON.parse(document.getElementById("fim-data").textContent || "null") || {cases:[], options:{}, candidates:{}, reasons:[], counts:{}};
 const CASES = DATA.cases, BYID = Object.fromEntries(CASES.map(c => [c.case_id, c]));
 const VERDICTS = {keep:"Keep", replace:"Replace", drop:"Drop"};
+// Shown in the Team card. "undecided" = reviewed, but the case waits on a correction.
+const LABELS = {...VERDICTS, undecided:"Undecided"};
 const $ = id => document.getElementById(id);
 
 let db = null, user = null, me = {id:null, name:"", avatarUrl:""}, canWrite = false;
@@ -240,11 +242,13 @@ function sevLabel(s){ return s == null ? "no CVSS" : `${s.toFixed(1)} ${sevClass
 function num(v){ if (v == null) return "—"; const a = Math.abs(v); return a >= 1e6 ? (v/1e6).toFixed(1)+"M" : a >= 1e4 ? Math.round(v/1e3)+"K" : Number.isInteger(v) ? v.toLocaleString() : v.toFixed(2); }
 function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2400); }
 function enqueue(path, fn){ queues[path] = (queues[path] || Promise.resolve()).then(fn, fn); return queues[path]; }
-function nameOf(uid){ if (uid && uid === me.id) return "You"; return people[uid]?.name || "Teammate"; }
+// Reviews entered for someone else (documents reviews/proxy-*) carry a label such as "Adam (entered by Uzma)".
+let proxies = {};
+function nameOf(uid){ if (uid && uid === me.id) return "You"; return people[uid]?.name || proxies[uid] || "Teammate"; }
 function avatar(uid, cls=""){ const p = people[uid]; const src = uid === me.id ? me.avatarUrl : p?.avatarUrl; return src ? `<img class="av ${cls}" src="${esc(src)}" alt="${esc(nameOf(uid))}" title="${esc(nameOf(uid))}">` : ""; }
 function verdictsFor(cid){ return Object.entries(reviews).map(([uid, v]) => [uid, v[cid]]).filter(([, v]) => v && v.v); }
 function myVerdict(cid){ return (reviews[me.id] || {})[cid] || null; }
-function disputed(cid){ const vs = new Set(verdictsFor(cid).map(([, v]) => v.v)); return vs.size > 1; }
+function disputed(cid){ const vs = new Set(verdictsFor(cid).map(([, v]) => v.v).filter(x => x !== "undecided")); return vs.size > 1; }
 function caseOptions(cid){ return (DATA.options[cid] || []).map(o => ({...DATA.candidates[o.osv_id], split:o.split})).filter(o => o.osv_id); }
 
 // ---------- summary ----------
@@ -380,7 +384,7 @@ function renderTeam(){
   const vs = verdictsFor(c.case_id);
   $("team").innerHTML = vs.length ? vs.map(([uid, v]) => {
     const rep = v.replacement ? DATA.candidates[v.replacement] : null;
-    return `<div class="tv">${avatar(uid)}<div><span class="who">${esc(nameOf(uid))}</span> <span class="pill ${v.v}">${VERDICTS[v.v]}</span>
+    return `<div class="tv">${avatar(uid)}<div><span class="who">${esc(nameOf(uid))}</span> <span class="pill ${v.v === "undecided" ? "none" : v.v}">${esc(LABELS[v.v] || v.v)}</span>
       ${v.reason ? `<span class="muted"> · ${esc(v.reason)}</span>` : ""}${rep ? `<div class="muted">with ${esc(rep.package)} (${esc(rep.osv_id)})</div>` : ""}
       ${v.note ? `<div>${esc(v.note)}</div>` : ""}</div></div>`;
   }).join("") : '<p class="muted" style="margin:0">No verdicts yet.</p>';
@@ -524,6 +528,7 @@ if (location.hash === "#overview" || location.hash === "#export") setView(locati
   let r1 = false, r2 = false;
   db.collection("reviews").onSnapshot(snap => {
     reviews = Object.fromEntries(snap.docs.map(d => [d.id, d.data()?.verdicts || {}]));
+    proxies = Object.fromEntries(snap.docs.filter(d => d.id.startsWith("proxy-") && d.data()?.label).map(d => [d.id, String(d.data().label)]));
     if (!snap.metadata.fromCache && !r1) { r1 = true; ready(); }
     renderLive(); refreshPeople();
   }, e => { setStatus("Error"); banner(`Team verdicts could not load (${esc(e.code)}). Reload the page to try again.`); });

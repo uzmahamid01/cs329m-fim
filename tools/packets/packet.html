@@ -157,7 +157,8 @@ function intro(){
     <ul><li><b>${n} case${n > 1 ? "s" : ""}</b>, about ${D.minutes_per_case} minutes each (${Math.round(mins / 60 * 10) / 10} hours in total). Split it into two or three sittings.</li>
       <li>Your answers save automatically in this browser as you go. You can close the page and come back.</li>
       <li>When you finish, click <b>Download my ratings</b> and send the file back to us.</li></ul>
-    <div class="rules"><b>Please judge from the packet alone.</b> Don't look up CVE numbers, CVSS scores, severity labels, download counts or GitHub stars, and don't discuss cases with the other reviewer until you have both finished. Where you see <span class="redacted">[severity removed]</span>, we deliberately took a score out of the text. Following the fix links is fine.</div>
+    <div class="rules"><b>Please judge from the packet alone, on your own.</b> Don't look up CVE numbers, CVSS scores, severity labels, download counts or GitHub stars, and please don't use AI assistants or search engines: we want your own judgment. Don't discuss cases with the other reviewer until you have both finished. Where you see <span class="redacted">[severity removed]</span>, we deliberately took a score out of the text. Following the fix links is fine.</div>
+    <p style="margin:0">Please write <b>one sentence of notes for every case</b> saying what drove your Priority rating. The notes are how we understand cases where reviewers see things differently.</p>
     <details class="rubric"><summary>The rating scales (also shown under every case)</summary>
       ${Q.map(q => `<div class="rq"><h3>${esc(q.title)}</h3><p class="prompt">${esc(q.prompt)}</p><dl>${Object.entries(q.scale).sort((a, b) => b[0] - a[0]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>`).join("")}
     </details>
@@ -190,7 +191,7 @@ function caseHtml(c, i){
       ${scale(head, c.code, i)}
       <div class="supporting">${rest.map(q => scale(q, c.code, i)).join("")}</div>
       <div><label for="n-${c.code}" style="font-weight:700;font-size:15px">Notes</label>
-        <p class="prompt" style="margin:2px 0 6px">One or two sentences: what drove your Priority rating?</p>
+        <p class="prompt" style="margin:2px 0 6px">Please write one or two sentences for every case: what drove your Priority rating?</p>
         <textarea id="n-${c.code}" data-code="${c.code}">${esc(state[c.code]?.notes || "")}</textarea></div>
       <div class="saved" id="sv-${c.code}"></div>
     </form>
