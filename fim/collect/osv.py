@@ -1,4 +1,4 @@
-"""OSV: advisories, CVSS severity, disclosure dates and earlier advisories for a package."""
+"""OSV: advisories, CVSS scores, disclosure dates and earlier advisories for a package."""
 
 from __future__ import annotations
 

@@ -1,10 +1,12 @@
-"""HTTP with an on-disk raw cache. Responses under data/raw/ are never edited by hand."""
+"""Web requests with an on-disk cache: every response is saved under data/raw/ and reused on later runs."""
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import os
+import subprocess
 import time
 from pathlib import Path
 from typing import Any
@@ -55,6 +57,16 @@ def post_json(namespace: str, url: str, body: dict) -> Any:
     return cached(namespace, key, lambda: _request("POST", url, json_body=body))
 
 
+@functools.lru_cache(maxsize=1)
+def _gh_cli_token() -> str | None:
+    """A logged-in GitHub CLI's token, read at runtime (never printed or cached to disk)."""
+    try:
+        out = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=10)
+        return out.stdout.strip() or None if out.returncode == 0 else None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def github_headers() -> dict:
-    token = os.environ.get("GITHUB_TOKEN")
+    token = os.environ.get("GITHUB_TOKEN") or _gh_cli_token()
     return {"Authorization": f"Bearer {token}"} if token else {}

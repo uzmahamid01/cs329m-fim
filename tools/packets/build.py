@@ -1,18 +1,9 @@
-"""Build blind rating packets for the outside reviewers.
+"""Build one offline rating packet per reviewer, with no scores, IDs or signals shown.
 
-    python -m tools.packets.build --reviewers R1 R2 --round pilot     # 5 development cases, same for both
-    python -m tools.packets.build --reviewers R1 R2                    # every case in data/cases.csv
-
-Each reviewer gets one self-contained HTML file that works offline: the rubric, then every case in that
-reviewer's own random order, with a rating form that autosaves in the browser and downloads a CSV.
-Cases carry neutral codes instead of IDs. CVE, OSV and GHSA IDs are left out because looking them up
-shows the CVSS score. Severity statements are removed from the advisory text and only fix links are
-kept (tools/packets/redact.py). Nothing from our signals appears.
-
-Output, under data/packets/<round>/ (git-ignored; send each reviewer only their own folder):
-    key.csv                              code -> case_id and split. Never send this to reviewers.
-    <reviewer>/packet_<reviewer>.html    the packet
-    <reviewer>/ratings_<reviewer>.csv    a blank sheet, for anyone who prefers a spreadsheet
+Run:
+  python -m tools.packets.build --reviewers R1 R2 --round pilot   5 development cases
+  python -m tools.packets.build --reviewers R1 R2                 every case
+Writes: data/packets/<round>/ (git-ignored). Its key.csv maps codes to cases: never send it to reviewers.
 """
 
 from __future__ import annotations

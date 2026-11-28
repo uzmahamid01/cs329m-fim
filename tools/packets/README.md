@@ -1,12 +1,12 @@
 # Reviewer Packets
 
-Blind rating packets for the two outside reviewers, and the script that files their returned ratings. The rubric behind the questions is [docs/RUBRIC.md](../../docs/RUBRIC.md).
+Blind rating packets for the two outside reviewers, and the script that files their returned ratings. The rubric and the reasons behind it are in the [report](../../docs/REPORT.md), Section 7 and Appendix A.
 
 | File | What it does |
 | --- | --- |
 | `build.py` | Writes one self-contained HTML packet per reviewer, plus the private code key |
 | `packet.html` | The packet template: rubric, cases in that reviewer's order, a rating form that autosaves and downloads a CSV |
-| `rubric.yaml` | The questions and 1–5 anchors shown in the packet (keep in sync with `docs/RUBRIC.md`) |
+| `rubric.yaml` | The questions and 1–5 anchors shown in the packet (Appendix A of `docs/REPORT.md` reproduces it) |
 | `redact.py` | Takes severity statements, advisory IDs and score-showing links out of the advisory text |
 | `collect.py` | Files returned sheets into `data/labels/`, routing held-out cases into the sealed folder |
 
@@ -39,7 +39,7 @@ Send `data/packets/pilot/R1/` to reviewer 1 and `data/packets/pilot/R2/` to revi
 .venv/bin/python -m tools.packets.collect --round pilot ratings_R1_pilot.csv ratings_R2_pilot.csv
 ```
 
-Pilot ratings go to `data/labels/pilot/ratings.csv`, and the pipeline never reads them. Compare the two reviewers, fix unclear anchors in `rubric.yaml` and `docs/RUBRIC.md`, then freeze the rubric.
+Pilot ratings go to `data/labels/pilot/ratings.csv`, and the pipeline never reads them. Compare the two reviewers, fix unclear anchors in `rubric.yaml`, then freeze the rubric.
 
 **2. Full round (every case in the frozen `data/cases.csv`)**
 

@@ -1,9 +1,4 @@
-"""Keep severity scores out of reviewer packets.
-
-Reviewers judge priority from the advisory's technical content, without CVSS (see docs/RUBRIC.md).
-Advisory text sometimes states the score or a severity label itself, and most reference links lead to
-pages that show it, so packets pass both through here.
-"""
+"""Remove CVSS scores, severity words, advisory IDs and score-showing links from the text reviewers see."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""PyPI JSON API: release upload times (for days since last release) and source repo links."""
+"""PyPI: release dates (for days since the last release) and source-repository links."""
 
 from __future__ import annotations
 

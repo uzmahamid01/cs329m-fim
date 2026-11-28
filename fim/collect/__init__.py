@@ -1,1 +1,1 @@
-"""One fetcher per source. Every fetcher caches raw responses under data/raw/."""
+"""One module per data source. Each saves what it fetches under data/raw/."""

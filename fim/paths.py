@@ -1,4 +1,4 @@
-"""Repository paths. Set FIM_ROOT to run against another checkout (tests use this)."""
+"""Where the repository's data/ and configs/ folders are. Set FIM_ROOT to use another copy."""
 
 from __future__ import annotations
 

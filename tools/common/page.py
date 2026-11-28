@@ -1,8 +1,6 @@
-"""Build a self-contained HTML page from a template.
+"""Bake data and the Markdown renderer into an HTML template, making one self-contained page.
 
-Templates mark two insertion points:
-    /*__MARKDOWN_JS__*/          replaced with markdown.js (escape-first Markdown renderer)
-    /*__DATA__*/null             replaced with the page's JSON data
+Templates mark two spots: /*__MARKDOWN_JS__*/ and /*__DATA__*/null.
 """
 
 from __future__ import annotations

@@ -1,7 +1,4 @@
-"""Maintainer activity from a local partial clone: commits on the default branch before disclosure.
-
-A blobless bare clone keeps every commit but no file contents, so it is small and avoids API limits.
-"""
+"""Count commits on a repository's default branch before the disclosure date, from a local copy of the repo."""
 
 from __future__ import annotations
 

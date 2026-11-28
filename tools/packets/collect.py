@@ -1,13 +1,8 @@
-"""Collect returned rating sheets and file them where the pipeline reads them.
+"""File returned rating sheets where the pipeline reads them.
 
-    python -m tools.packets.collect --round pilot ratings_R1_pilot.csv ratings_R2_pilot.csv
-    python -m tools.packets.collect ratings_R1_full.csv ratings_R2_full.csv
-
-Codes are mapped back to case IDs with data/packets/<round>/key.csv, then rows are routed by split:
-    pilot round       -> data/labels/pilot/ratings.csv   (thrown away after the rubric is frozen)
-    development cases -> data/labels/ratings.csv
-    held-out cases    -> data/labels/sealed/ratings.csv  (unreadable until weights are frozen)
-Re-collecting a reviewer replaces their earlier rows. Held-out values are never printed.
+Run:    python -m tools.packets.collect [--round pilot] <sheets>
+Writes: development ratings to data/labels/ratings.csv, held-out ratings to data/labels/sealed/ratings.csv,
+        pilot ratings to data/labels/pilot/ratings.csv
 """
 
 from __future__ import annotations

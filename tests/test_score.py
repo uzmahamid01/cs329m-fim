@@ -1,3 +1,5 @@
+"""Tests for normalizing and scoring, the baselines and the signal names."""
+
 import numpy as np
 import pandas as pd
 import pytest

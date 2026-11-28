@@ -1,3 +1,5 @@
+"""Tests for the rules that protect the result: no post-disclosure data, sealed labels, project-disjoint splits."""
+
 import subprocess
 
 import pandas as pd

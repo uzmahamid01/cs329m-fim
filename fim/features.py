@@ -1,9 +1,8 @@
-"""Build the feature table: one row per (case, measure), measured as of the disclosure date.
+"""Build the feature table (data/features.parquet): every signal for every case, measured as of the
+disclosure date.
 
-Every row records where the value came from, the timestamp of the data (`as_of`) and whether that
-timestamp is exact. A row with an exact as-of date after disclosure is a leak and fails the build;
-snapshot-only sources (deps.dev, Scorecard) are allowed but carry `exact=False` and show a flag.
-Votes are not stored here: they are joined at scoring time so held-out votes stay sealed.
+The build stops if a value is dated after disclosure. Snapshot-only values (deps.dev, Scorecard) are
+allowed but flagged.
 """
 
 from __future__ import annotations

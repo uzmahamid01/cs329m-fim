@@ -1,12 +1,5 @@
-"""Ranking stability: how much does each case's rank depend on the exact weights?
-
-Each run multiplies every group weight by an independent factor drawn uniformly from
-[1 - r, 1 + r], rescores and reranks. Per case we report how often it lands in the top k and the
-spread of its rank. A case that is in the top k in some runs but not others is flagged "unstable":
-the system cannot confidently say whether it belongs at the top.
-
-Uses no labels, so it can run on any split at any time. The range `r` and the flag bounds live in
-configs/weights.yaml and are frozen with the weights, before held-out ratings are opened.
+"""How much each case's rank depends on the exact weights: rescore many times with every weight changed at
+random by up to the range in configs/weights.yaml (±25%), and flag cases that drop in and out of the top 10.
 """
 
 from __future__ import annotations

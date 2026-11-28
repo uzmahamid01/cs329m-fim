@@ -1,4 +1,4 @@
-"""deps.dev: number of dependent packages. Only a current snapshot exists, so it is always flagged."""
+"""deps.dev: how many packages depend on a package (today's count only)."""
 
 from __future__ import annotations
 

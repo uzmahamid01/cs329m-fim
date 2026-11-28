@@ -1,6 +1,5 @@
-// Escape-first Markdown renderer for OSV advisory text, shared by the review page and the packets.
-// Everything is escaped before any markup is added, and only http(s) links become anchors,
-// so advisory text can never inject HTML. Provides esc(), inline() and md().
+// Safe Markdown renderer for advisory text, used by the review page and the reviewer packets.
+// Escapes everything first, and only http(s) links become links. Provides esc(), inline() and md().
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const LINK = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 function inline(s){

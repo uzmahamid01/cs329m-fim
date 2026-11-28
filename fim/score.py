@@ -1,12 +1,7 @@
-"""Normalize each measure to 0-1 (oriented so 1 = highest priority) and combine with group weights.
+"""Turn each measure into a 0-1 value (1 = most urgent) and combine them with the weights.
 
-Two normalizations, chosen on development cases only:
-  rank    rank-order each measure's values across cases (ties share the average rank), then
-          rescale ranks to 0-1. The score is a weighted rank aggregation, robust to heavy-tailed
-          counts like downloads. This follows Prof. Goju's suggestion to rank-order each signal.
-  minmax  log1p for counts, then min-max to 0-1 (the original proposal).
-Missing values either drop out with their weight redistributed over the case's available
-measures ("redistribute") or take the median normalized value ("median").
+Normalization is "rank" (default) or "minmax" (log scale, then 0-1). A missing value's weight is shared
+among the case's other measures.
 """
 
 from __future__ import annotations

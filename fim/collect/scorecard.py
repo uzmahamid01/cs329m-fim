@@ -1,5 +1,4 @@
-"""OpenSSF Scorecard: mean of selected check scores. The public API returns the latest snapshot,
-so this feature is always flagged as not measured as of disclosure."""
+"""OpenSSF Scorecard: the average of the selected security-practice checks (today's result only)."""
 
 from __future__ import annotations
 

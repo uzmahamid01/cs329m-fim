@@ -1,13 +1,6 @@
 """Apply the team's review decisions and write the frozen case list, data/cases.csv.
 
-    python -m tools.review.apply              # reads tools/review/decisions.json
-    python -m tools.review.apply --dry-run    # show what would change, write nothing
-    python -m tools.review.apply --force      # overwrite an existing data/cases.csv
-
-decisions.json is the review page's Export (or what Claude pulls from the page):
-    {"decisions": {"C001": {"status": "keep"}, "C007": {"status": "replace", "replacement": "GHSA-..."},
-                   "C012": {"status": "drop"}}}
-Every draft case needs a decision. Replacements are re-checked against the case-list rules.
+Run:    python -m tools.review.apply [--dry-run] [--force]   (reads tools/review/decisions.json)
 """
 
 from __future__ import annotations

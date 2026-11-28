@@ -1,4 +1,6 @@
-"""Case list: one historical, already-fixed vulnerability in one PyPI package."""
+"""Load the case list (data/cases.csv) and check it: required columns, unique IDs, valid splits, and no project
+in both splits.
+"""
 
 from __future__ import annotations
 

@@ -1,6 +1,7 @@
-"""Phase 1 helpers: pull candidate PyPI advisories from OSV and draw a project-split case list.
+"""Find usable PyPI advisories in OSV, draw a seeded pool of cases, and pick the conflict and representative cases.
 
-The output is a *draft* for the Research workstream to review by hand before freezing data/cases.csv.
+Used by `fim candidates`, `fim select` and `fim stratify`. The result is a draft the team reviews before
+data/cases.csv is frozen.
 """
 
 from __future__ import annotations

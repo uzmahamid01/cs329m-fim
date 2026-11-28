@@ -1,0 +1,343 @@
+<!doctype html>
+<!-- The demo's advisory page: paste advisories or packages and see them ranked several ways. Served by fim/demo/server.py. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIM Triage Demo</title>
+<style>
+:root {
+  --bg: #f5f6f8; --panel: #ffffff; --ink: #161a1f; --muted: #5b6471; --line: #e3e6eb; --soft: #f0f2f5;
+  --accent: #2f5bd3; --accent-soft: #e8eefc; --accent-ink: #ffffff;
+  --warn-bg: #fff6e0; --warn-ink: #7a5200; --err-bg: #fdecec; --err-ink: #9b1c1c; --up: #1f8a5b; --down: #c0392b;
+  --sev-c: #b3261e; --sev-h: #d9601a; --sev-m: #b88a00; --sev-l: #6b7480;
+  --g-severity: #d1495b; --g-reach: #2f5bd3; --g-maintainer_activity: #2a9d8f; --g-security_practices: #8a5cd1;
+  --g-vulnerability_history: #e09f3e; --g-community_votes: #8d99ae; --g-llm_exposure: #c2408f;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1216; --panel: #181c22; --ink: #e8ebef; --muted: #9ba5b2; --line: #2a3039; --soft: #20262e;
+  --accent: #7d9cff; --accent-soft: #1d2740; --accent-ink: #0d1117;
+  --warn-bg: #3a2e10; --warn-ink: #f3d48b; --err-bg: #3b1b1b; --err-ink: #ffb4b4; --up: #5fd39a; --down: #ff8a7a;
+  --sev-c: #ff6b61; --sev-h: #ff9a52; --sev-m: #e8c34a; --sev-l: #9aa3ae;
+  --g-severity: #f06b7d; --g-reach: #7d9cff; --g-maintainer_activity: #4fc4b5; --g-security_practices: #b18cf0;
+  --g-vulnerability_history: #f2bb63; --g-community_votes: #a3adbf; --g-llm_exposure: #ec79bd;
+}}
+:root[data-theme="dark"] {
+  --bg: #0f1216; --panel: #181c22; --ink: #e8ebef; --muted: #9ba5b2; --line: #2a3039; --soft: #20262e;
+  --accent: #7d9cff; --accent-soft: #1d2740; --accent-ink: #0d1117;
+  --warn-bg: #3a2e10; --warn-ink: #f3d48b; --err-bg: #3b1b1b; --err-ink: #ffb4b4; --up: #5fd39a; --down: #ff8a7a;
+  --sev-c: #ff6b61; --sev-h: #ff9a52; --sev-m: #e8c34a; --sev-l: #9aa3ae;
+  --g-severity: #f06b7d; --g-reach: #7d9cff; --g-maintainer_activity: #4fc4b5; --g-security_practices: #b18cf0;
+  --g-vulnerability_history: #f2bb63; --g-community_votes: #a3adbf; --g-llm_exposure: #ec79bd;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 0 16px 60px; }
+a { color: var(--accent); }
+.top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px 0 14px; }
+.brand { font-weight: 750; font-size: 18px; letter-spacing: -0.01em; }
+.brand span { color: var(--muted); font-weight: 500; }
+.tabs { display: flex; gap: 4px; background: var(--soft); border-radius: 10px; padding: 3px; }
+.tabs a { padding: 6px 14px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+.tabs a[aria-current="page"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+h1 { font-size: 26px; margin: 8px 0 6px; letter-spacing: -0.015em; }
+.sub { color: var(--muted); margin: 0 0 20px; max-width: 760px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+.panel h2 { font-size: 15px; margin: 0 0 12px; }
+label.h { display: block; font-weight: 600; margin-bottom: 6px; }
+textarea { width: 100%; min-height: 104px; resize: vertical; font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+textarea:focus, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+code { font-size: 12.5px; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 11px; font-size: 13px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end; margin-top: 14px; }
+.ctl .lbl { display: block; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; background: transparent; color: var(--ink); padding: 7px 12px; font-size: 13.5px; cursor: pointer; white-space: nowrap; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.go { margin-left: auto; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 650; padding: 10px 24px; border-radius: 10px; cursor: pointer; font-size: 15px; }
+.go:disabled { opacity: .65; cursor: progress; }
+.msg { border-radius: 9px; padding: 9px 12px; margin: 10px 0 0; font-size: 14px; }
+.msg.note { background: var(--soft); color: var(--muted); }
+.msg.err { background: var(--err-bg); color: var(--err-ink); }
+.spin { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: s 0.8s linear infinite; vertical-align: -1px; margin-right: 8px; }
+@keyframes s { to { transform: rotate(360deg); } }
+.trust { display: grid; gap: 8px; max-width: 640px; }
+.trow { display: grid; grid-template-columns: 150px 1fr 44px; gap: 10px; align-items: center; font-size: 14px; }
+.tbar { height: 10px; background: var(--soft); border-radius: 5px; overflow: hidden; }
+.tbar b { display: block; height: 100%; background: var(--accent); border-radius: 5px; }
+.tbar b.floor { background: var(--sev-l); }
+.orderbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.odesc { color: var(--muted); font-size: 13.5px; margin: 8px 0 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 650; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr.main { cursor: pointer; }
+tr.main:hover td { background: var(--soft); }
+.pos { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 750; font-size: 15px; }
+.mv { display: block; font-size: 11.5px; text-align: center; margin-top: 3px; white-space: nowrap; }
+.mv.up { color: var(--up); } .mv.down { color: var(--down); } .mv.same { color: var(--muted); }
+.adv a { font-weight: 650; text-decoration: none; }
+.adv a:hover { text-decoration: underline; }
+.adv .pkg { font-weight: 650; }
+.meta, .small { color: var(--muted); font-size: 12.5px; }
+.adv .sum { margin-top: 3px; }
+.sev { display: inline-block; min-width: 42px; text-align: center; padding: 2px 7px; border-radius: 6px; font-weight: 700; font-size: 13px; color: #fff; font-variant-numeric: tabular-nums; }
+.sev.c { background: var(--sev-c); } .sev.h { background: var(--sev-h); } .sev.m { background: var(--sev-m); } .sev.l { background: var(--sev-l); }
+.sev.none { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+.dots { letter-spacing: 1px; color: var(--accent); font-size: 13px; white-space: nowrap; }
+.bar { display: flex; height: 10px; width: 140px; border-radius: 3px; overflow: hidden; background: var(--soft); margin-top: 3px; }
+.bar span { height: 100%; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.warn-txt { color: var(--warn-ink); white-space: normal; }
+tr.detail td { background: var(--soft); padding: 8px 12px 16px 56px; }
+tr.detail table td, tr.detail table th { border-bottom: 1px solid var(--line); padding: 5px 8px; font-size: 13.5px; }
+.llmnote { margin: 2px 0 10px; font-size: 14px; }
+.allpos { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.allpos b { color: var(--ink); }
+.pct { display: inline-block; width: 64px; height: 6px; background: var(--line); border-radius: 3px; vertical-align: middle; margin-right: 6px; position: relative; }
+.pct b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--muted); }
+.unused { opacity: .55; }
+details.about summary { cursor: pointer; font-weight: 650; }
+details.about li { color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+@media (max-width: 760px) {
+  .hide-sm { display: none; }
+  .go { margin-left: 0; width: 100%; }
+  tr.detail td { padding-left: 10px; }
+  .trow { grid-template-columns: 104px 1fr 40px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand">FIM <span>· security triage</span></div>
+    <nav class="tabs" aria-label="Pages"><a href="/" aria-current="page">Advisories</a><a href="/issues">GitHub issues</a></nav>
+  </div>
+  <h1>Which vulnerability should you fix first?</h1>
+  <p class="sub">Paste published advisories or packages. FIM ranks them four ways, so you can see how far CVSS alone, our score from public signals, and an LLM reading each advisory agree. Click a row to see what drove its position.</p>
+
+  <section class="panel">
+    <label class="h" for="inp">Advisories or packages, one per line</label>
+    <textarea id="inp" spellcheck="false" placeholder="GHSA-27mf-ghqm-j3j8&#10;authlib==1.3.0&#10;https://github.com/getsentry/sentry-python"></textarea>
+    <p class="hint">An advisory ID (<code>GHSA-…</code>, <code>CVE-…</code>, <code>PYSEC-…</code>) or its URL · <code>package==version</code> for the advisories affecting that version (a bare name checks the latest release) · a GitHub repository link. Press <code>⌘/Ctrl + Enter</code> to rank.</p>
+    <div class="chips" aria-label="Examples">
+      <button class="chip" data-ex="GHSA-26p8-2jq9-3vq9&#10;GHSA-g7cr-3p24-7wf7&#10;GHSA-j7qq-vr8c-xvw3&#10;GHSA-5cjw-f85j-cv6r&#10;GHSA-xmj3-9gf7-h52w">5 recent advisories</button>
+      <button class="chip" data-ex="jinja2==3.1.2">a package at a version</button>
+      <button class="chip" data-ex="GHSA-248v-346w-9cwc">no CVSS score</button>
+      <button class="chip" data-ex="GHSA-27mf-ghqm-j3j8&#10;GHSA-5357-c2jx-v7qh&#10;GHSA-29pr-6jr8-q5jm">3 study-era advisories</button>
+    </div>
+    <div class="controls">
+      <div class="ctl"><span class="lbl">LLM reader</span>
+        <div class="seg" id="model" role="group" aria-label="LLM reader">
+          <button data-model="gpt-oss-120b" title="OpenAI's open-weight gpt-oss-120b, hosted on Groq (needs GROQ_API_KEY)">gpt-oss-120b · Groq</button>
+          <button data-model="claude" title="Claude Opus 5.5 (needs ANTHROPIC_API_KEY)">Claude</button>
+          <button data-model="off" title="Only CVSS and our score">No LLM</button>
+        </div></div>
+      <div class="ctl"><span class="lbl">Signals</span>
+        <div class="seg" id="view" role="group" aria-label="Signals">
+          <button data-view="primary" aria-pressed="true" title="The five signals our held-out experiment evaluated">Evaluated</button>
+          <button data-view="full" aria-pressed="false" title="Adds dependents and OpenSSF Scorecard (current values)">All</button>
+        </div></div>
+      <button class="go" id="go">Rank</button>
+    </div>
+    <div id="msgs"></div>
+  </section>
+
+  <section class="panel">
+    <h2>How closely each order matched expert reviewers <span class="small">· nDCG@10 on 26 held-out vulnerabilities, 1.0 = perfect</span></h2>
+    <div class="trust" id="trust"></div>
+  </section>
+
+  <section class="panel" id="out" hidden>
+    <div class="orderbar"><span class="small">Order by</span><div class="seg" id="order" role="group" aria-label="Order by"></div></div>
+    <p class="odesc" id="odesc"></p>
+    <div class="legend" id="legend"></div>
+    <div class="tablewrap"><table>
+      <thead id="head"></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="small" id="foot"></p>
+  </section>
+
+  <section class="panel">
+    <details class="about">
+      <summary>How the ranking works</summary>
+      <ul>
+        <li>Each signal is placed on a percentile scale built from the 40 vulnerabilities in our study (1 = the most urgent end), so a value means the same thing whether you enter two advisories or twenty.</li>
+        <li>Package signals are measured <em>today</em>: downloads last month (pypistats), commits in the last 90 days (GitHub), days since the last release (PyPI) and earlier advisories (OSV). Downloads are compared with the study packages' downloads measured today, because PyPI traffic has grown over the years.</li>
+        <li><b>Our score:</b> the transparent score our study tested. CVSS counts 3×; downloads, maintainer activity and vulnerability history 1× each. A missing value drops out and its weight is shared among the rest; the "Among study cases" column then shows how far the position could move.</li>
+        <li><b>LLM only:</b> the model's Priority rating. It reads the same blinded advisory our reviewers saw (no IDs, no CVSS, severity statements removed) and answers the same rubric. Its ratings are compared with the same model's ratings of the 40 study cases.</li>
+        <li><b>Our score + LLM:</b> our score plus the model's Exposure rating (how likely projects are to have the vulnerable code path active) at weight 3, equal to CVSS.</li>
+        <li>Advisories of the same package share every package signal, so within one package our score orders them mostly by CVSS.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const GROUPS = ["severity","reach","maintainer_activity","security_practices","vulnerability_history","community_votes","llm_exposure"];
+  const ORDERS = {
+    ours_llm: {label: "Our score + LLM", short: "Ours + LLM", desc: m => `Our score plus ${m}'s Exposure rating at weight 3. Exploratory: designed after our held-out test.`},
+    llm: {label: "LLM only", short: "LLM", desc: m => `${m}'s Priority rating of the blinded advisory, with the rubric our expert reviewers used. Exploratory.`},
+    cvss: {label: "CVSS only", short: "CVSS", desc: () => "The CVSS base score from the advisory: today's common default."},
+    frozen: {label: "Our score", short: "Ours", desc: () => "Our transparent score from public signals, with the weights frozen before the held-out test. It did not beat CVSS there."},
+  };
+  // held-out nDCG@10, ties averaged (docs/RESULTS.md)
+  const TRUST = {
+    "gpt-oss-120b": {llm: 0.879, ours_llm: 0.760, cvss: 0.775, frozen: 0.747, label: "gpt-oss-120b"},
+    claude: {llm: 0.956, ours_llm: 0.883, cvss: 0.775, frozen: 0.747, label: "Claude"},
+    off: {cvss: 0.775, frozen: 0.747},
+  };
+  const RANDOM = 0.678;
+  const store = {get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+                 set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
+  let view = "primary", model = store.get("fim-model") || "gpt-oss-120b", data = null, order = null;
+
+  function press(sel, attr, val) { document.querySelectorAll(sel + " button").forEach(b => b.setAttribute("aria-pressed", b.dataset[attr] === val)); }
+  function setModel(m) { model = TRUST[m] ? m : "gpt-oss-120b"; store.set("fim-model", model); press("#model", "model", model); drawTrust(); }
+
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { $("#inp").value = b.dataset.ex.replace(/&#10;/g, "\n"); run(); });
+  document.querySelectorAll("#view button").forEach(b => b.onclick = () => { view = b.dataset.view; press("#view", "view", view); if ($("#inp").value.trim()) run(); });
+  document.querySelectorAll("#model button").forEach(b => b.onclick = () => { setModel(b.dataset.model); if ($("#inp").value.trim()) run(); });
+  $("#go").onclick = run;
+  $("#inp").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run(); });
+
+  function drawTrust() {
+    const t = TRUST[model];
+    const rows = [["llm", `LLM only`], ["ours_llm", `Our score + LLM`], ["cvss", "CVSS only"], ["frozen", "Our score"]].filter(([k]) => t[k] !== undefined);
+    $("#trust").innerHTML = rows.map(([k, label]) => `<div class="trow"><span>${esc(label)}</span>
+        <span class="tbar" title="${t[k].toFixed(3)}"><b style="width:${(t[k] * 100).toFixed(1)}%"></b></span><span class="num">${t[k].toFixed(2)}</span></div>`).join("") +
+      `<div class="trow"><span class="small">Random order</span><span class="tbar"><b class="floor" style="width:${RANDOM * 100}%"></b></span><span class="num small">${RANDOM.toFixed(2)}</span></div>`;
+  }
+
+  const q = new URLSearchParams(location.search);  // shareable links: /?q=GHSA-...%0Apillow==9.0.0&view=full&model=claude (or llm=0)
+  setModel(q.get("llm") === "0" ? "off" : (q.get("model") || model));
+  if (q.get("view") === "full") { view = "full"; press("#view", "view", "full"); }
+  if (q.get("q")) { $("#inp").value = q.get("q"); run(); }
+
+  function fmt(m, x) {
+    if (x === null || x === undefined) return "—";
+    if (m === "cvss" || m === "scorecard") return x.toFixed(1);
+    if (x >= 1e9) return (x / 1e9).toFixed(1) + "B";
+    if (x >= 1e6) return (x / 1e6).toFixed(1) + "M";
+    if (x >= 1e4) return (x / 1e3).toFixed(0) + "k";
+    return Math.round(x).toLocaleString();
+  }
+  function sevBadge(x) {
+    if (x === null || x === undefined) return `<span class="sev none" title="No CVSS score in the advisory">none</span>`;
+    const c = x >= 9 ? "c" : x >= 7 ? "h" : x >= 4 ? "m" : "l";
+    return `<span class="sev ${c}">${x.toFixed(1)}</span>`;
+  }
+  const dots = n => n == null ? "—" : `<span class="dots" title="${n} of 5">${"●".repeat(n)}${"○".repeat(5 - n)}</span>`;
+
+  async function run() {
+    const inputs = $("#inp").value.split("\n").map(s => s.trim()).filter(Boolean);
+    if (!inputs.length) { $("#msgs").innerHTML = `<div class="msg err">Enter at least one advisory or package.</div>`; return; }
+    const llm = model !== "off";
+    const go = $("#go"); go.disabled = true; go.textContent = "Ranking…";
+    $("#msgs").innerHTML = `<div class="msg note"><span class="spin"></span>Fetching live data from OSV, PyPI, pypistats, GitHub and deps.dev` +
+      (llm ? ` and asking ${esc(TRUST[model].label)} to read each advisory. The first lookup can take 10 to 60 seconds; repeats are cached.` : `. The first lookup of a package takes a few seconds.`) + `</div>`;
+    try {
+      const r = await fetch("/api/rank", {method: "POST", headers: {"Content-Type": "application/json"},
+                                          body: JSON.stringify({inputs, view, llm, model: llm ? model : "gpt-oss-120b"})});
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || r.statusText);
+      render(d);
+    } catch (e) {
+      $("#msgs").innerHTML = `<div class="msg err">${esc(e.message)}</div>`;
+    } finally { go.disabled = false; go.textContent = "Rank"; }
+  }
+
+  function render(d) {
+    data = d;
+    $("#msgs").innerHTML = [...d.notes.map(n => `<div class="msg note">${esc(n)}</div>`),
+                            ...d.errors.map(n => `<div class="msg err">${esc(n)}</div>`)].join("");
+    const out = $("#out");
+    if (!d.results.length) { out.hidden = true; return; }
+    out.hidden = false;
+    if (!d.orders.includes(order)) order = d.default_order;
+    $("#order").innerHTML = d.orders.map(o => `<button data-o="${o}" aria-pressed="${o === order}">${esc(ORDERS[o].label)}</button>`).join("");
+    document.querySelectorAll("#order button").forEach(b => b.onclick = () => { order = b.dataset.o; render(data); });
+    draw();
+  }
+
+  function scoreCell(r) {
+    if (order !== "frozen" && order !== "ours_llm") return "";
+    const g = r.groups[order], max = Math.max(...data.results.map(x => x.scores[order] ?? 0), 0.001);
+    const segs = GROUPS.filter(k => g[k]).map(k =>
+      `<span title="${esc(data.group_labels[k])}: ${g[k].toFixed(3)}" style="width:${(g[k] / max * 100).toFixed(1)}%;background:var(--g-${k})"></span>`).join("");
+    return `<span class="num">${r.scores[order].toFixed(3)}</span><div class="bar">${segs}</div>`;
+  }
+
+  function draw() {
+    const d = data, big = 1e9, m = d.model_label || "the LLM";
+    $("#odesc").textContent = ORDERS[order].desc(m);
+    const rows = [...d.results].sort((a, b) => (a.positions[order] ?? big) - (b.positions[order] ?? big) ||
+                                                (a.positions.frozen ?? big) - (b.positions.frozen ?? big));
+    const scored = order === "frozen" || order === "ours_llm";
+    const used = new Set(scored ? rows.flatMap(r => Object.keys(r.groups[order]).filter(k => r.groups[order][k])) : []);
+    $("#legend").innerHTML = scored ? GROUPS.filter(g => used.has(g)).map(g => `<span><i style="background:var(--g-${g})"></i>${esc(d.group_labels[g])}</span>`).join("") : "";
+    const hasLLM = d.orders.includes("llm");
+    const refKey = scored ? order : (hasLLM ? "ours_llm" : "frozen");
+    $("#head").innerHTML = `<tr><th>#</th><th>Advisory</th><th>CVSS</th>${hasLLM ? `<th class="hide-sm">${esc(m)}</th>` : ""}` +
+      `<th class="hide-sm">${scored ? "Score" : ""}</th><th class="hide-sm" title="Where this would sit among the 40 vulnerabilities in our study, by ${esc(ORDERS[refKey].label)}">Among study cases<br><span style="text-transform:none;letter-spacing:0;font-weight:500">by ${esc(ORDERS[refKey].label)}</span></th></tr>`;
+    const cols = 5 + (hasLLM ? 1 : 0);
+    let moved = 0;
+    $("#rows").innerHTML = rows.map((r, i) => {
+      const p = r.positions[order], c = r.positions.cvss;
+      let mv = "";
+      if (order !== "cvss" && p != null && c != null) {
+        const dlt = c - p; if (dlt) moved++;
+        mv = dlt > 0 ? `<span class="mv up" title="Ranked ${dlt} higher than by CVSS alone">▲ ${dlt}</span>` :
+             dlt < 0 ? `<span class="mv down" title="Ranked ${-dlt} lower than by CVSS alone">▼ ${-dlt}</span>` : `<span class="mv same" title="Same position as CVSS alone">=</span>`;
+      }
+      const cvssRaw = r.signals.find(s => s.measure === "cvss").raw;
+      const cve = r.aliases.length ? ` <span class="meta">· ${esc(r.aliases.join(", "))}</span>` : "";
+      const l = r.llm;
+      const llmCell = hasLLM ? `<td class="hide-sm">${l ? `${dots(l.priority)}<div class="small">Exposure ${l.exposure}/5</div>` : `<span class="small">not rated</span>`}</td>` : "";
+      const ref = r.reference[refKey], mr = (r.missing_range || {})[refKey];
+      const among = `<span class="num">#${ref} of ${r.reference_size}</span>` +
+        (mr ? `<div class="small warn-txt" title="Position if the missing values were at the least and the most urgent end">missing ${esc(mr.measures.join(", "))}: could be #${mr.best}–#${mr.worst}</div>` : "");
+      const sig = r.signals.map(s => `<tr class="${s.used ? "" : "unused"}">
+          <td>${esc(s.label)}${s.used ? "" : " <span class='small'>(not in this view)</span>"}</td>
+          <td class="num">${fmt(s.measure, s.raw)}</td>
+          <td class="num">${s.percentile === null ? "<span class='small'>missing</span>" : `<span class="pct"><b style="width:${(s.percentile*100).toFixed(0)}%"></b></span>${(s.percentile*100).toFixed(0)}`}</td>
+          <td class="small">${esc(s.direction)}</td>
+          <td class="small">${esc(s.note)}</td></tr>`).join("");
+      const allpos = d.orders.map(o => `${esc(ORDERS[o].label)} <b>${r.positions[o] == null ? "—" : "#" + r.positions[o]}</b>`).join(" · ");
+      const llmnote = l ? `<p class="llmnote"><b>${esc(m)}:</b> ${esc(l.notes)}<br><span class="small">Priority ${l.priority}/5 · Impact ${l.impact}/5 · Exploitability ${l.exploitability}/5 · Exposure ${l.exposure}/5 · confidence ${l.confidence}/3${l.recognized ? " · said it recognized this vulnerability" : ""}</span></p>` : "";
+      return `<tr class="main" data-i="${i}" aria-expanded="false">
+          <td><span class="pos">${p ?? "—"}</span>${mv}</td>
+          <td class="adv"><a href="https://osv.dev/vulnerability/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">${esc(r.id)}</a>${cve}
+            <div><span class="pkg">${esc(r.package)}</span> <span class="meta">· disclosed ${esc(r.disclosed)}${r.fixed ? " · fixed in " + esc(r.fixed) : ""}</span></div>
+            <div class="sum">${esc(r.summary)}</div></td>
+          <td>${sevBadge(cvssRaw)}</td>${llmCell}
+          <td class="hide-sm">${scoreCell(r)}</td>
+          <td class="hide-sm">${among}</td></tr>
+        <tr class="detail" data-for="${i}" hidden><td colspan="${cols}">
+          <p class="allpos">Position in each order: ${allpos}</p>${llmnote}
+          <table><thead><tr><th>Signal</th><th>Value</th><th>Urgency percentile</th><th>Direction</th><th>Source</th></tr></thead><tbody>${sig}</tbody></table>
+        </td></tr>`;
+    }).join("");
+    document.querySelectorAll("tr.main").forEach(tr => tr.addEventListener("click", e => {
+      if (e.target.closest("a")) return;
+      const det = document.querySelector(`tr.detail[data-for="${tr.dataset.i}"]`);
+      det.hidden = !det.hidden; tr.setAttribute("aria-expanded", !det.hidden);
+    }));
+    $("#foot").textContent = `${rows.length} advisor${rows.length === 1 ? "y" : "ies"} · ordered by ${ORDERS[order].label}` +
+      (order === "cvss" ? "" : ` · ${moved} in a different position than CVSS alone (▲ higher, ▼ lower)`) + ` · click a row for details`;
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,3 +1,5 @@
+"""Tests for the leakage-safe view, the stability analysis and the conflict-case draw."""
+
 import numpy as np
 import pandas as pd
 import pytest

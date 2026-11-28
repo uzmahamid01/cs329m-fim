@@ -1,4 +1,4 @@
-# Pipeline settings that are not tuned. Change only by team decision (see docs/DECISIONS.md).
+# Pipeline settings that are not tuned. Change only by team decision (see docs/REPORT.md, Section 12).
 scorecard_checks:          # mean of these Scorecard checks; lower mean raises priority
   - Code-Review
   - Security-Policy

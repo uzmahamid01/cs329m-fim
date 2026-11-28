@@ -1,8 +1,9 @@
-"""Command line: `fim <command>`. `fim run` rebuilds features and the feed from one command."""
+"""The `fim` command, with one subcommand per pipeline step. `fim --help` lists them."""
 
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -201,11 +202,21 @@ def cmd_feed(args):
     raw = features.wide(feats, votes)
     s, contrib = _combined(raw, cfg, args.view)
     title = "FIM Ranked Feed" + (" (leakage-safe signals)" if args.view == "primary" else " (all signals)")
-    page = feed.render(cases, raw, feats, s, contrib, scoring.rank(s), title)
+    sfile = paths.data() / "summaries.json"  # optional LLM evidence summaries (python -m tools.summaries.build)
+    summaries = json.loads(sfile.read_text()) if sfile.exists() else None
+    if summaries and summaries.get("view") != args.view:
+        summaries = None  # written for the other view's ranking
+    page = feed.render(cases, raw, feats, s, contrib, scoring.rank(s), title, summaries)
     out = paths.root() / "feed" / "index.html"
     feed.write(out, page)
     sealed = " (held-out votes sealed, shown as missing)" if args.view == "full" and not guard.is_frozen() else ""
     print(f"{len(s)} ranked cases, {args.view} view -> {out}{sealed}")
+
+
+def cmd_demo(args):
+    from fim.demo import server
+
+    server.serve(args.port, open_browser=not args.no_browser)
 
 
 def cmd_run(args):
@@ -248,6 +259,10 @@ def main(argv=None):
     r = sub.add_parser("run", help="features + feed in one command")
     r.add_argument("--view", choices=list(signals.VIEWS), default="primary")
     r.set_defaults(fn=cmd_run)
+    d = sub.add_parser("demo", help="local web page: rank your own advisories or packages with the frozen score")
+    d.add_argument("--port", type=int, default=8330)
+    d.add_argument("--no-browser", action="store_true")
+    d.set_defaults(fn=cmd_demo)
     args = p.parse_args(argv)
     args.fn(args)
 

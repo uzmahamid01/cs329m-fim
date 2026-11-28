@@ -1,3 +1,5 @@
+"""Tests for reading affected and fixed versions from advisories."""
+
 from fim.collect import osv
 
 

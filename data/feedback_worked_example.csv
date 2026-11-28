@@ -1,0 +1,6 @@
+measure,group,raw,rank_among_26,direction,normalized_0_1,weight,contribution,case,score,position,cvss_position,reviewer_position
+CVSS base score,Severity,7.4,16,higher raises priority,0.4,0.5,0.2,C018,0.48666666666666675,16.0,16.0,2.0
+Downloads (30 days before disclosure),Downloads / dependents,10379086.0,6,higher raises priority,0.8,0.16666666666666666,0.13333333333333333,C018,0.48666666666666675,16.0,16.0,2.0
+Commits (90 days before disclosure),Maintainer activity,26.0,5,lower raises priority,0.84,0.08333333333333333,0.06999999999999999,C018,0.48666666666666675,16.0,16.0,2.0
+Days since last release,Maintainer activity,5.0,11,higher raises priority,0.56,0.08333333333333333,0.04666666666666667,C018,0.48666666666666675,16.0,16.0,2.0
+Earlier advisories,Vulnerability history,0.0,15,higher raises priority,0.22,0.16666666666666666,0.03666666666666667,C018,0.48666666666666675,16.0,16.0,2.0

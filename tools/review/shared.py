@@ -1,9 +1,7 @@
-"""Case-list rules and per-case details shared by build.py (makes the page) and apply.py (writes cases.csv).
+"""Case-list rules and per-case details used by both build.py and apply.py.
 
-Rules every case list must keep, checked again when decisions are applied:
-  * at most PER_PROJECT cases per project
-  * no project in both the dev and held-out splits
-  * no two advisories for the same package on the same day (near-duplicates for reviewers)
+Rules: at most PER_PROJECT cases per project, no project in both splits, and no two advisories for the same
+package on the same day.
 """
 
 from __future__ import annotations

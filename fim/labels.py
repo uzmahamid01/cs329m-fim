@@ -1,13 +1,10 @@
-"""Reviewer ratings and community votes.
+"""Read reviewer ratings and community votes.
 
-Files (dev cases in data/labels/, held-out cases in data/labels/sealed/):
+Development cases are in data/labels/, held-out cases in data/labels/sealed/ (locked until the weights
+are frozen).
   ratings.csv  case_id, reviewer, priority, impact, exploitability, exposure, confidence, notes
-               (priority and the supporting dimensions are 1-5; confidence is 1-3; see docs/RUBRIC.md)
-  votes.csv    case_id, voter, vote, explanation                    (vote is +1 or -1)
-
-`priority` (the reviewer's holistic fix-first judgment) is the relevance grade. Files that use the
-proposal's impact / breadth / urgency columns without `priority` fall back to their mean.
-Only the evaluation harness reads ratings; votes enter the score as a feature.
+  votes.csv    case_id, voter, vote (+1 or -1), explanation
+A case's relevance is the mean of its reviewers' Priority ratings.
 """
 
 from __future__ import annotations

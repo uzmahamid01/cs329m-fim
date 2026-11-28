@@ -1,4 +1,4 @@
-# The rating questions shown in every packet. Keep in sync with docs/RUBRIC.md, which explains them.
+# The rating questions shown in every packet. docs/REPORT.md explains them (Section 7) and reproduces them (Appendix A).
 # `key` is the column name in the returned ratings file (fim/labels.py reads these names).
 questions:
   - key: priority

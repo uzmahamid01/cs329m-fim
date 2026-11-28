@@ -29,7 +29,7 @@ What to check for each case:
 - A reviewer could judge priority from the advisory text alone, without the CVSS score.
 - It is not a near-duplicate of another case.
 
-The signals table is for the team only. The reviewers who rate cases later never see CVSS, downloads or any other signal (see `docs/RUBRIC.md`).
+The signals table is for the team only. The reviewers who rate cases later never see CVSS, downloads or any other signal (see `docs/REPORT.md`, Section 7).
 
 ## For the maintainer: build, share, apply
 

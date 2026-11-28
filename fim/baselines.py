@@ -1,4 +1,4 @@
-"""Single-signal baselines and signal-group ablations, all expressed as group weights."""
+"""The rankings the combined score is compared with: each signal alone, and the score with one signal group removed."""
 
 from __future__ import annotations
 

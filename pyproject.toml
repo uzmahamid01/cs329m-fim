@@ -20,11 +20,15 @@ dependencies = [
 [project.optional-dependencies]
 bigquery = ["google-cloud-bigquery>=3.11"]
 dev = ["pytest>=8"]
+llm = ["anthropic>=2"]
 
 [project.scripts]
 fim = "fim.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["fim*"]
+
+[tool.setuptools.package-data]
+"fim.demo" = ["page.html", "issues.html"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]

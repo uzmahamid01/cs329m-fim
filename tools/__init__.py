@@ -1,7 +1,3 @@
-"""Team tools that sit beside the `fim` pipeline. Run them from the repo root as modules:
-
-    python -m tools.review.build      # team case-list review page
-    python -m tools.review.apply      # team decisions -> data/cases.csv
-    python -m tools.packets.build     # outside-reviewer packets
-    python -m tools.packets.collect   # returned rating sheets -> data/labels/
+"""Team tools that run beside the `fim` pipeline: case review, reviewer packets, evidence summaries and the
+post-hoc analyses. Run them from the repo root as modules; tools/README.md lists them.
 """

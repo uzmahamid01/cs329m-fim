@@ -1,4 +1,4 @@
-"""Advisory, package and weakness (CWE) lookups. Everything is cached under data/raw/."""
+"""Look up advisories, package descriptions and weakness (CWE) names. Results are cached under data/raw/."""
 
 from __future__ import annotations
 

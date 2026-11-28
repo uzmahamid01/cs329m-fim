@@ -1,4 +1,4 @@
-"""Guardrail: held-out labels stay sealed until weights.yaml is frozen under the `weights-frozen` git tag."""
+"""Keep held-out ratings locked until configs/weights.yaml is frozen under the `weights-frozen` git tag."""
 
 from __future__ import annotations
 

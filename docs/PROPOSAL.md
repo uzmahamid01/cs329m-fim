@@ -1,6 +1,6 @@
 # Project Proposal
 
-> This is the project proposal as submitted, with later updates: noun-only signal names and rank ordering, both from Prof. Goju's feedback. For how the code works today, see the [README](../README.md); for progress, see [PLAN.md](PLAN.md).
+> This is the project proposal as submitted on October 6, 2026, with two later updates from Prof. Goju's feedback: signals are named as nouns, and measures are rank-ordered. For what we built and found, see the [report](REPORT.md) and the [results](RESULTS.md); Section 13 of the report lists where the project departed from this plan.
 
 **From Identification to Mitigation: Combining Signals to Prioritize Security Issues in Open-Source Python Packages**
 
@@ -25,7 +25,7 @@
 
 ## Quickstart
 
-Setup and commands are in the [README](../README.md#run-it).
+Setup and commands are in the [README](../README.md#quick-start).
 
 ---
 
@@ -80,7 +80,7 @@ Each item is **one vulnerability in one PyPI package**, with its advisory, affec
 
 ### Features
 
-Each feature is measured **as of the disclosure date** wherever historical data exists. Signals are named as nouns. Their effect on priority is listed separately in the last column, so the measurement and the assumption about it stay distinct. [docs/DECISIONS.md](DECISIONS.md) explains how the six signals were chosen.
+Each feature is measured **as of the disclosure date** wherever historical data exists. Signals are named as nouns. Their effect on priority is listed separately in the last column, so the measurement and the assumption about it stay distinct. [Section 5 of the report](REPORT.md#5-signals) explains how the six signals were chosen.
 
 | Signal | What we measure | Source | Direction |
 |---|---|---|---|

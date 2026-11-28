@@ -1,8 +1,5 @@
-"""The single source of truth for every signal and measure.
-
-Signal names are nouns (Prof. Goju's feedback): a signal names *what* is measured,
-and its effect on priority lives separately in `direction`. Values within each
-measure are then rank-ordered (or log/min-max scaled) before being combined.
+"""The list of every signal and measure: its name, source, direction, and whether it can be measured as of
+disclosure.
 """
 
 from __future__ import annotations

@@ -1,4 +1,6 @@
-"""Static ranked feed: one item per case with its score, each signal's contribution and missing-value flags."""
+"""Write the static ranked page (feed/index.html): each case with its score, each signal's contribution and,
+if one exists, its checked evidence summary.
+"""
 
 from __future__ import annotations
 
@@ -20,6 +22,7 @@ header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.rank{font-weig
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}td{padding:3px 6px;border-top:1px solid var(--line);vertical-align:middle}
 td.v{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.b{width:30%}.b span{display:block;height:8px;background:var(--bar);border-radius:4px}
 .flag{color:var(--flag);font-size:12px}a{color:var(--bar)}
+p.sum{margin:10px 0 4px}.chk{font-size:12px;color:var(--muted)}.chk.bad{color:var(--flag)}
 """
 
 
@@ -29,8 +32,24 @@ def _fmt(x) -> str:
     return f"{x:,.0f}" if abs(x) >= 100 or float(x).is_integer() else f"{x:.2f}"
 
 
+def _summary(s: dict | None) -> str:
+    """An LLM evidence summary (tools/summaries/build.py) and the result of checking it against its sources."""
+    if not s:
+        return ""
+    claims = s.get("claims", [])
+    ok = sum(c["supported"] for c in claims)
+    issues = [html.escape(c["claim"]) + " (" + html.escape(c["why"]) + ")" for c in claims if not c["supported"]]
+    issues += [f"the number {html.escape(x)} is not in the evidence" for x in s.get("numbers_not_in_evidence", [])]
+    note = (f"Checked against the advisory and the signal values: {ok} of {len(claims)} claims found."
+            + ("" if not issues else " Not supported: " + "; ".join(issues) + "."))
+    return (f"<p class=sum>{html.escape(s['summary'])}</p>"
+            f"<p class='chk{'' if s.get('verified') else ' bad'}'>{note}</p>")
+
+
 def render(cases: pd.DataFrame, raw: pd.DataFrame, features: pd.DataFrame, scores: pd.Series,
-           contrib: pd.DataFrame, order: list[str], title: str) -> str:
+           contrib: pd.DataFrame, order: list[str], title: str, summaries: dict | None = None) -> str:
+    """`summaries`, if given, is the contents of data/summaries.json."""
+    by_case = (summaries or {}).get("cases", {})
     flags = features.set_index(["case_id", "feature"])
     cases = cases.set_index("case_id")
     items = []
@@ -58,11 +77,13 @@ def render(cases: pd.DataFrame, raw: pd.DataFrame, features: pd.DataFrame, score
         items.append(
             f"<article><header><span class=rank>#{i}</span><strong>{html.escape(c.package)}</strong>"
             f"<a href='{link}'>{html.escape(c.osv_id)}</a><span class=meta>{html.escape(c.cve)} · disclosed {c.disclosure_date:%Y-%m-%d} · fixed in {html.escape(c.fixed_version)}</span>"
-            f"<span class=score>{scores[cid]:.3f}</span></header><table>{''.join(rows)}</table></article>"
+            f"<span class=score>{scores[cid]:.3f}</span></header>{_summary(by_case.get(cid))}<table>{''.join(rows)}</table></article>"
         )
     return (f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
             f"<title>FIM Ranked Feed</title><style>{CSS}</style></head><body><main><h1>{html.escape(title)}</h1>"
-            f"<p class=sub>Historical, already-fixed PyPI vulnerabilities, ranked by the combined score. Bars show each measure's contribution.</p>"
+            f"<p class=sub>Historical, already-fixed PyPI vulnerabilities, ranked by the combined score. Bars show each measure's contribution."
+            + (f" Summaries are written by {html.escape(summaries['model'])} from the evidence shown and checked by code against it;"
+               " they explain the ranking and do not change it." if by_case else "") + "</p>"
             f"{''.join(items)}</main></body></html>")
 
 

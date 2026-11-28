@@ -1,7 +1,7 @@
-"""PyPI downloads in the 30 days before disclosure, from the public BigQuery dataset.
+"""PyPI downloads in the 30 days before disclosure, from Google BigQuery.
 
 Needs `pip install -e .[bigquery]`, `gcloud auth application-default login` and FIM_BQ_PROJECT.
-Without BigQuery, put counts in data/labels/downloads_manual.csv (columns: case_id, downloads_30d).
+Without BigQuery, put counts in data/labels/downloads_manual.csv (case_id, downloads_30d).
 """
 
 from __future__ import annotations

@@ -1,4 +1,6 @@
-"""Metrics: nDCG@k, high-priority count in the top k, reviewer agreement and paired bootstrap intervals."""
+"""Evaluation metrics: nDCG@k, high-priority cases in the top k, reviewer agreement (kappa) and paired
+bootstrap intervals.
+"""
 
 from __future__ import annotations
 
@@ -9,6 +11,7 @@ from fim import labels
 from fim import score as scoring
 
 MIN_GRADE = 1.0  # ratings are 1-5; gain = relevance - 1, so the lowest grade adds nothing
+TIE_DECIMALS = 12  # ndcg_ties: scores equal to this precision are tied (float noise is ~1e-16)
 
 
 def ndcg_at_k(order: list[str], rel: pd.Series, k: int = 10) -> float:
@@ -18,6 +21,32 @@ def ndcg_at_k(order: list[str], rel: pd.Series, k: int = 10) -> float:
     ideal = np.sort(np.clip(rel.values - MIN_GRADE, 0, None))[::-1][:k]
     idcg = float((ideal * disc[: len(ideal)]).sum()) if len(ideal) else 0.0
     return float((gains * disc).sum() / idcg) if idcg > 0 else 0.0
+
+
+def ndcg_ties(scores: pd.Series, rel: pd.Series, k: int = 10) -> float:
+    """nDCG@k averaged over every way of ordering tied scores (exact, no sampling).
+
+    `ndcg_at_k` on `score.rank` breaks ties by case ID, so a ranking with many equal scores (CVSS has
+    several 9.8s and 7.5s) gets a value that depends on how cases happen to be numbered. Here each
+    member of a tied group gets the mean discount of the positions the group spans, which is the
+    expected DCG over random tie orders (McSherry & Najork, 2008). Missing scores form one tied
+    group at the bottom. Without ties this equals `ndcg_at_k`. Scores are rounded to 12 decimals
+    first: two cases with the same inputs can get weighted means that differ by float noise (~1e-16)
+    when their measures are summed in a different order, and they must count as tied."""
+    s = scores.reindex(rel.index).astype(float).round(TIE_DECIMALS)
+    gains = np.clip(rel.to_numpy(dtype=float) - MIN_GRADE, 0, None)
+    disc = 1 / np.log2(np.arange(2, len(s) + 2))
+    disc[k:] = 0.0
+    key = s.fillna(-np.inf).to_numpy()
+    dcg, pos = 0.0, 0
+    for val in sorted(set(key), reverse=True):
+        members = key == val
+        m = int(members.sum())
+        dcg += gains[members].sum() * disc[pos:pos + m].mean()
+        pos += m
+    ideal = np.sort(gains)[::-1][:k]
+    idcg = float((ideal * disc[: len(ideal)]).sum())
+    return float(dcg / idcg) if idcg > 0 else 0.0
 
 
 def high_in_top_k(order: list[str], rel: pd.Series, threshold: float, k: int = 10) -> int:
@@ -56,9 +85,14 @@ def random_ndcg(rel: pd.Series, k: int = 10, n: int = 2000, seed: int = 0) -> fl
     return float(np.mean([ndcg_at_k(list(rng.permutation(ids)), rel, k) for _ in range(n)]))
 
 
-def bootstrap_diff(a: pd.Series, b: pd.Series, rel: pd.Series, k: int = 10, n: int = 2000, seed: int = 0) -> dict:
+def bootstrap_diff(a: pd.Series, b: pd.Series, rel: pd.Series, k: int = 10, n: int = 2000, seed: int = 0,
+                   ties: str = "id") -> dict:
     """Paired bootstrap of nDCG@k(a) - nDCG@k(b), resampling cases with replacement.
-    Resampled duplicates get suffixed IDs so each draw is ranked as its own item."""
+    Resampled duplicates get suffixed IDs so each draw is ranked as its own item.
+    ties="id" breaks ties by ID (the pre-registered metric); ties="average" uses `ndcg_ties`."""
+    if ties not in ("id", "average"):
+        raise ValueError("ties must be 'id' or 'average'")
+    metric = (lambda s, r: ndcg_ties(s, r, k)) if ties == "average" else (lambda s, r: ndcg_at_k(scoring.rank(s), r, k))
     rng = np.random.default_rng(seed)
     ids = rel.index.to_numpy()
     diffs = []
@@ -68,7 +102,7 @@ def bootstrap_diff(a: pd.Series, b: pd.Series, rel: pd.Series, k: int = 10, n: i
         r = pd.Series(rel.loc[draw].values, index=new)
         sa = pd.Series(a.loc[draw].values, index=pd.Index(new, name="case_id"))
         sb = pd.Series(b.loc[draw].values, index=pd.Index(new, name="case_id"))
-        diffs.append(ndcg_at_k(scoring.rank(sa), r, k) - ndcg_at_k(scoring.rank(sb), r, k))
+        diffs.append(metric(sa, r) - metric(sb, r))
     diffs = np.array(diffs)
     return {"mean_diff": float(diffs.mean()), "ci_low": float(np.percentile(diffs, 2.5)),
             "ci_high": float(np.percentile(diffs, 97.5)), "p_better": float((diffs > 0).mean())}

@@ -1,10 +1,7 @@
-"""Build the team review page: the draft cases with advisories, signals, automatic checks and
-replacement suggestions, baked into tools/review/dist/index.html.
+"""Build the team review page for the draft case list.
 
-    FIM_BQ_PROJECT=fim-pypi python -m tools.review.build
-
-Inputs: data/cases.draft.csv, data/pool.csv, data/features.parquet (from
-`fim --cases data/cases.draft.csv features`). Everything else comes from the data/raw cache.
+Run:    python -m tools.review.build   (reads data/cases.draft.csv, data/pool.csv, data/features.parquet)
+Writes: tools/review/dist/index.html
 """
 
 from __future__ import annotations
