@@ -1,0 +1,16 @@
+family,estimate,weights,heldout_ndcg,minus_cvss,nested_mean_diff,dev_ndcg,ci_low,ci_high,dev_ties,heldout_min_over_dev_ties,heldout_max_over_dev_ties,share_better,splits
+primary measures,cvss_only,cvss 1,0.7753440371921004,,,,,,,,,,
+primary measures,frozen,"cvss 3, downloads_30d 1, commits_90d 0.5, days_since_release 0.5, prior_advisories 1",0.7465823844822915,-0.028761652709808905,-0.051660998599694155,,,,,,,,
+primary measures,1. tuned on dev,"cvss 3, commits_90d 1",0.7443183910261133,-0.03102564616598713,,0.9256017943655221,-0.07374320605331788,0.06173255490655408,1.0,0.7443183910261133,0.7443183910261133,,
+primary measures,2. nested,,,,-0.06678982000960323,,-0.32677199778940835,0.03533019480479689,,,,0.178,500.0
+primary measures,3. tuned on held-out (overfit),"cvss 3, days_since_release 2, prior_advisories 3",0.8827197900362753,0.10737575284417489,,,,,,,,,
+primary measures + gpt-oss-120b high LLM exposure,cvss_only,cvss 1,0.7753440371921004,,,,,,,,,,
+primary measures + gpt-oss-120b high LLM exposure,nearest to frozen,"cvss 3, downloads_30d 1, days_since_release 1, prior_advisories 1",0.7633040102088857,-0.012040026983214713,-0.03356727869132323,,,,,,,,
+primary measures + gpt-oss-120b high LLM exposure,1. tuned on dev,"cvss 3, llm_exposure 1",0.8303473997978733,0.055003362605772876,,0.9458342646369645,0.011695955309298279,0.12481470097396218,1.0,0.8303473997978733,0.8303473997978733,,
+primary measures + gpt-oss-120b high LLM exposure,2. nested,,,,-0.01323164669080129,,-0.207587510798896,0.0988413114596475,,,,0.498,500.0
+primary measures + gpt-oss-120b high LLM exposure,3. tuned on held-out (overfit),"cvss 2, downloads_30d 1, commits_90d 2, prior_advisories 3, llm_exposure 3",0.9463687175385835,0.1710246803464831,,,,,,,,,
+primary measures + Claude LLM exposure,cvss_only,cvss 1,0.7753440371921004,,,,,,,,,,
+primary measures + Claude LLM exposure,nearest to frozen,"cvss 3, downloads_30d 1, days_since_release 1, prior_advisories 1",0.7633040102088857,-0.012040026983214713,-0.03356727869132323,,,,,,,,
+primary measures + Claude LLM exposure,1. tuned on dev,"cvss 3, commits_90d 1, llm_exposure 1",0.7814652433878666,0.006121206195766171,,0.9401548130246693,-0.05186419228925892,0.12611699896419903,1.0,0.7814652433878666,0.7814652433878666,,
+primary measures + Claude LLM exposure,2. nested,,,,0.027645036063225742,,-0.15575124221133982,0.1345594971297132,,,,0.71,500.0
+primary measures + Claude LLM exposure,3. tuned on held-out (overfit),"cvss 2, downloads_30d 1, commits_90d 3, prior_advisories 3, llm_exposure 3",0.9399305055620041,0.16458646836990365,,,,,,,,,

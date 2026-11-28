@@ -1,185 +1,120 @@
-# cs329m-fim
+# FIM: Prioritizing Security Issues in Python Packages
 
-**From Identification to Mitigation: Combining Signals to Prioritize Security Issues in Open-Source Python Packages**
+**From Identification to Mitigation.** CS 329M, Stanford, Fall 2026. Adam Royal Johnson, Christina Farhat, Uzma Hamid.
 
-> **In one sentence:** AI tools now find more vulnerabilities than maintainers can fix, so we build a transparent scoring system that combines several public signals (severity, reach, maintainer activity, security practices, history and community votes) to decide *which issues to fix first*. We then test whether this combination ranks issues better than any single signal.
+Security tools now report vulnerabilities faster than maintainers can fix them, so someone has to decide what to fix first. This repository builds a transparent score that ranks vulnerabilities in PyPI packages from public signals (CVSS severity, downloads, maintainer activity and earlier advisories, each measured as of the disclosure date) and tests it against blind expert ratings on 40 historical cases.
 
----
+**Result.** On the 26 held-out cases the combined score did not beat CVSS alone: nDCG@10 0.747 against 0.785, a difference of −0.03 [−0.12, +0.04]. Package popularity pointed the wrong way. What the experts weighed and CVSS misses is whether the vulnerable code path is on by default, which is written only in the advisory text. In post-hoc tests an LLM reading that text ranked the cases much closer to the experts; that result still needs fresh cases to confirm.
 
-## Table of Contents
+## Documents
 
-- [The Problem](#the-problem)
-- [Our Hypothesis](#our-hypothesis)
-- [Approach at a Glance](#approach-at-a-glance)
-- [System Design](#system-design)
-- [Evaluation](#evaluation)
-- [Related Work](#related-work)
-- [Team](#team)
-- [Timeline](#timeline)
-- [References](#references)
+| Document | What it is |
+| --- | --- |
+| [docs/REPORT.md](docs/REPORT.md) | The final report: background, method, signals, rubric, evaluation, results, decisions and trade-offs, limitations, future work |
+| [docs/RESULTS.md](docs/RESULTS.md) | Every result table, with the command that regenerates it |
+| [docs/PROPOSAL.md](docs/PROPOSAL.md) | The project proposal as submitted |
 
----
+## Quick start
 
-## The Problem
+You need Python 3.10 or later and [uv](https://docs.astral.sh/uv/).
 
-AI systems now find security issues in open-source code at a volume maintainers cannot absorb. Choosing which issues to fix first has become the first step from **identification** to **mitigation**.
-
-- By May 2026, Claude Mythos Preview had flagged **23,019 candidate vulnerabilities** across more than **1,000 open-source projects** [1].
-- Anthropic names human capacity to triage, report and patch as the bottleneck, and much of that work falls on volunteer maintainers [1–3].
-- The information needed to prioritize these issues is **scattered**. Severity lives in advisories, usage in package registries and maintainer activity in repositories [4–7].
-
-## Our Hypothesis
-
-> **Combining these signals ranks security issues better than any single signal alone.**
-
-If one signal turns out to work as well as the combination, that is also a useful finding.
-
-This project automates **security triage**, the decision that comes before any fix. That places it in the *adaptation* pillar of machine programming, which concerns using machine learning to change existing software [8]. Its technical focus is the shift from *identifying* vulnerabilities to *qualifying and prioritizing* them.
-
-## Approach at a Glance
-
-```
- OSV / GHSA      PyPI / deps.dev     GitHub      OpenSSF Scorecard     Community votes
-      │                │                │                │                     │
-      └────────────────┴───────┬────────┴────────────────┴─────────────────────┘
-                               ▼
-                 Feature extraction (as of disclosure date)
-                               ▼
-                 Normalize to 0–1 (log scale, inversions)
-                               ▼
-                 Transparent weighted score
-                               ▼
-                 Ranked feed  ──►  Compare against single-signal baselines
+```bash
+uv venv .venv && uv pip install -p .venv -e ".[dev]"
+source .venv/bin/activate
+pytest                      # 100 tests
 ```
 
-1. **Collect** 40–60 historical Python vulnerabilities from OSV and PyVul [4, 13].
-2. **Extract** a small set of signals for each issue from OSV, GitHub, PyPI and OpenSSF.
-3. **Normalize and combine** them in a transparent weighted score.
-4. **Tune** the weights on development cases, then **freeze** them.
-5. **Compare** the held-out ranking against CVSS alone, project reach alone and community voting alone.
-6. *(Optional)* Use an LLM to **summarize** the evidence behind each ranked issue.
+Optional extras: `.[bigquery]` to collect download counts, `.[llm]` for the Claude comparison rater. The open-weight model needs no extra package.
 
-**Success means** a working prototype, explicit feature definitions and a clear comparison with simpler baselines.
+**What is in git and what is not.** The case list, the feature table (`data/features.parquet`), the development ratings and every result CSV are committed, so the numbers in the report can be checked without rerunning anything. Three things are not committed:
 
-## System Design
+- `data/raw/`: the cache of API responses, repository clones and LLM answers (about 1 GB). Scripts rebuild it on first run, which needs network access and, for the LLM raters, API keys.
+- `data/labels/sealed/`: the held-out ratings, which `fim evaluate --split heldout` and the post-hoc analyses need.
+- `data/packets/`: the reviewer packets and the key that maps their neutral codes to cases.
 
-The prototype pulls a small set of signals for each issue, normalizes them, combines them in a transparent score and shows the result in a minimal ranked feed.
+**Credentials, only for collecting data or calling models.** Put keys in the environment or in `fim/.env`, which is git-ignored:
 
-### Inputs
+| Variable | Needed for |
+| --- | --- |
+| `FIM_BQ_PROJECT` and `gcloud auth application-default login` | Download counts from the PyPI BigQuery dataset |
+| `GITHUB_TOKEN` (or a logged-in `gh`) | Higher GitHub rate limits; the reactions analysis |
+| `GROQ_API_KEY` | The open-weight LLM (gpt-oss-120b): ratings, evidence summaries and the demo's default LLM reader |
+| `ANTHROPIC_API_KEY` | Claude, the closed comparison model, and the demo's optional Claude reader |
+| `OPENROUTER_API_KEY` | Other open-weight models (the DeepSeek and GLM follow-ups) |
 
-Each item is **one vulnerability in one PyPI package**, with its advisory, affected versions and disclosure date. Unverified concerns can be added under a clear label but are kept out of the evaluation.
+## Running the pipeline
 
-### Features
+```bash
+# 1. Cases
+fim candidates                              # every usable PyPI advisory in OSV -> data/candidates.csv
+fim select --n 80 --out pool.csv            # seeded pool of 80, split by project
+fim --cases data/pool.csv features          # signals for the pool
+fim --cases data/pool.csv stratify          # 12 conflict + 28 representative -> data/cases.draft.csv
+python -m tools.review.build                # team review page
+python -m tools.review.apply                # team decisions -> data/cases.csv (frozen)
 
-Each feature is measured **as of the disclosure date** wherever historical data exists.
+# 2. Signals and the ranked page
+fim run                                     # features + feed/index.html
+python -m tools.summaries.build             # optional: LLM evidence summaries, checked against the sources; shown by fim feed
 
-| Signal | What we measure | Source | Raises priority when… |
-|---|---|---|---|
-| **Severity** | CVSS base score in the advisory | OSV, GHSA [4, 5] | higher |
-| **Project reach** | PyPI downloads in the prior 30 days; number of dependent packages | PyPI statistics [14]; deps.dev [15] | higher |
-| **Maintainer activity** | Commits in the prior 90 days; days since last release | GitHub; PyPI | *lower* activity |
-| **Security practices** | Selected Scorecard checks (e.g., Code-Review, Security-Policy) | OpenSSF Scorecard [7] | *weaker* practices |
-| **Vulnerability history** | Earlier advisories for the same package | OSV [4] | more |
-| **Community feedback** | Net votes, each with a short explanation | Feed | more |
+# 3. Expert ratings
+python -m tools.packets.build --reviewers R1 R2   # one blind offline packet per reviewer
+python -m tools.packets.collect <sheets>          # dev ratings -> data/labels/, held-out -> data/labels/sealed/
 
-**Why lower activity raises priority:** unmaintained packages stay exposed for years [12]. The reviewers' rubric defines priority the same way.
+# 4. Tune, freeze, test
+fim tune                                    # choose weights on development cases
+git commit configs/weights.yaml -m "Freeze weights" && git tag weights-frozen
+fim evaluate --split heldout                # the headline comparison, both views
+fim stability --split heldout               # how much the top 10 depends on the exact weights
+```
 
-### Scoring
+The post-hoc analyses are listed in [tools/README.md](tools/README.md) and Appendix B of the report. Every `fim` command takes `--cases <file>` to run on another case list; `fim --help` lists them.
 
-- Each feature is rescaled to **0–1**, using a log scale for counts and inverting features where lower values raise priority.
-- The score is a **weighted sum** of the features.
-- Missing values are **flagged** on the ranked item.
+## Demo
 
-### Weights
+```bash
+fim demo                                    # opens http://127.0.0.1:8330
+```
 
-We try a few weight settings on the development cases, keep the one that best matches the reviewers' judgments and **freeze it before** evaluating the held-out cases.
+Paste advisory IDs (`GHSA-…`, `PYSEC-…`, `CVE-…`), `package==version` pins or GitHub repository links, one per line. A bare package name or repository is checked at its latest release. The page finds the matching advisories, measures every signal today and places each value on a percentile scale built from the 40 study cases. It orders the results four ways: **CVSS only**, **our score** (the frozen score the study tested), **LLM only** and **our score + LLM** (adding the LLM's exposure rating). The LLM reader is selectable: **gpt-oss-120b on Groq** (open-weight, `GROQ_API_KEY`), **Claude** (`ANTHROPIC_API_KEY` and the `.[llm]` extra) or none. Each model's ratings are compared with that same model's ratings of the 40 study cases. A panel shows how closely each order matched the reviewers on held-out cases, and each row shows what drove its position, its movement compared with CVSS, and a range of possible positions when a signal is missing. A link such as `http://127.0.0.1:8330/?q=GHSA-27mf-ghqm-j3j8%0Aauthlib==1.3.0&model=claude` opens pre-filled.
 
-### Community Layer
+**Raw issues, no advisory needed:** `http://127.0.0.1:8330/issues`. Paste up to 10 GitHub issue or pull request links (or `owner/repo#123`). An open-weight model (gpt-oss-120b on Groq, or Claude) reads each report with the reviewers' rubric. The page ranks the issues against each other and shows where each would sit among the 40 study cases, scored with our signals plus the model's Priority and Exposure. A raw issue has no CVSS score, so the page also shows how far each position could move if it had one. Issues from one package share every package signal, so the model's reading is what separates them. This mode has not been evaluated against reviewers.
 
-Participants vote, add a short explanation and see a ranked feed with each item's evidence. It is **not** a full Reddit-style platform, and it lists only **historical, already-fixed** cases.
+## Repository layout
 
-### Optional: LLM Evidence Summaries
+```
+configs/        weights.yaml (frozen), the six candidate settings, pipeline settings
+fim/            the pipeline, run as `fim`
+  cli.py          every command; start here to follow the flow
+  signals.py      every signal and measure: name, source, direction, whether it is leakage-safe
+  candidates.py   find advisories, draw the pool, pick conflict cases
+  cases.py        load and check the case list (no project in both splits)
+  collect/        one fetcher per source: OSV, PyPI, BigQuery downloads, deps.dev, git, Scorecard, EPSS
+  http.py         caches every web response under data/raw/
+  features.py     the feature table; stops on any value dated after disclosure
+  score.py        rank normalization and the weighted score
+  baselines.py    CVSS only, reach only, votes only, and one ablation per signal group
+  labels.py       reads ratings; guard.py keeps held-out ratings locked until the weights are frozen
+  evaluate.py     nDCG@10, kappa, paired bootstrap
+  stability.py    rank stability under weight changes
+  feed.py, demo/  the static ranked page and the live demo (advisories at /, raw GitHub issues at /issues)
+tools/          one-off team steps (see tools/README.md)
+  review/         the team's review of the draft case list
+  packets/        blind reviewer packets, redaction, filing returned ratings
+  summaries/      LLM evidence summaries for the feed, each claim checked against the advisory and signals
+  analysis/       post-hoc analyses: disagreements, sensitivity, feedback checks, weight search,
+                  bug-level variants, LLM raters, GitHub reactions
+tests/          100 tests
+data/           case lists, feature table, ratings, result CSVs (raw caches git-ignored)
+docs/           the report, the results and the proposal
+```
 
-If time permits, an open-weight model summarizes each item's evidence, and we check each summary against its sources.
+## Guardrails
 
-## Evaluation
+Each rule that protects the held-out result is enforced in code:
 
-The core experiment compares the **combined score** with **three single-signal baselines** on held-out cases.
-
-| Aspect | Plan |
-|---|---|
-| **Dataset** | 40–60 historical Python vulnerabilities across 20–30 projects, from OSV and PyVul [4, 13]. About ⅓ are development cases and the rest are held out. The two sets come from **different projects**. |
-| **Baselines** | CVSS alone · project reach alone · community voting alone |
-| **Ablations** | Remove each signal group in turn to measure what it adds |
-| **Ground truth** | Two reviewers who do not see the rankings or votes rate each case's *impact*, *breadth of exposure* and *urgency* using a shared rubric. Disagreements and uncertain evidence are recorded. |
-| **Metrics** | **nDCG@10** (are important issues near the top?), count of high-priority issues in the top 10 and inter-reviewer agreement |
-
-**Limitations:** votes on past cases carry hindsight, the sample is small and results may not generalize beyond Python.
-
-## Related Work
-
-Existing tools each score one part of the problem. This project combines them and tests whether the combination ranks issues better.
-
-| Area | Work | How we use it |
-|---|---|---|
-| Vulnerability records | OSV [4], GitHub Advisory Database [5] | Source of cases and severity data |
-| Severity and prioritization | CVSS [9] | Main baseline |
-| | EPSS [10] | Estimates likelihood of exploitation |
-| | SSVC [11] | Turns several factors into a recommended action |
-| Project signals | OpenSSF Criticality Score [6], OpenSSF Scorecard [7] | We reuse these kinds of signals but rank *individual issues*, not projects |
-| Ecosystem research | Zimmermann et al. [12] | Single packages reach large parts of an ecosystem; unmaintained packages keep depending on vulnerable code for years |
-| | PyVul [13] | Benchmark of 1,157 developer-verified Python vulnerabilities |
-
-**How this project differs:** it combines vulnerability, ecosystem, repository and community signals for each issue, and tests the combination against each signal alone on held-out cases.
-
-## Team
-
-Each member spends 5–10 hours per week. Each workstream has a lead, and the team shares the analysis and writing.
-
-| Member | Stanford email | Units |
-|---|---|---|
-| Adam Royal Johnson | adam98@stanford.edu | 4 |
-| Christina Farhat | cmfarhat@stanford.edu | 4 |
-| Uzma Hamid | uzmah@stanford.edu | 3 |
-
-| Role | Lead | Responsibilities |
-|---|---|---|
-| Research and cases | Adam / Christina / Uzma | Case selection, related work, evidence packets, pilot participants |
-| Prototype | Uzma | Feature extraction, scoring function, feed, baselines, reproducibility |
-| Evaluation | Adam / Christina / Uzma | Rubric, reviewer coordination, metrics, ablations, statistics |
-
-AI coding assistants write most of the code, and the team reviews it. Team hours go mainly to case collection, evaluation and writing.
-
-## Timeline
-
-Weights are **frozen at the October 27 checkpoint**, and the held-out comparison runs in Weeks 5–7.
-
-| Week | Focus | Owner |
-|---|---|---|
-| 1 (Oct 6) | Submit proposal by 5:59 pm PT. Confirm roles, features, rubric and data access. | All |
-| 2 (Oct 13) | Collect advisories and signals. Build the feed and baselines. | Research lead; prototype lead |
-| 3 (Oct 20) | Pilot the rubric on development cases, collect their votes and set the weights. | Prototype lead; evaluation lead |
-| 4 (Oct 27) | **Checkpoint:** working demo, frozen weights, first comparisons and remaining risks. | All |
-| 5 (Nov 3) | Reviewer ratings and votes for held-out cases. | Evaluation lead; research lead |
-| 6 (Nov 10) | Compare the combined score with each baseline; remove each signal group in turn. | Evaluation lead; prototype lead |
-| 7 (Nov 17) | Study disagreements and failures. Optional LLM summaries. | All |
-| 8 (Nov 24) | Thanksgiving week (Nov 26): draft the report and slides. | All |
-| 9 (Dec 1) | Submit the final report and present the prototype and findings. | All |
-
-## References
-
-1. Anthropic. "Project Glasswing: An initial update." May 22, 2026. https://www.anthropic.com/research/glasswing-initial-update
-2. The Register. "Open source maintainers are drowning in junk bug reports written by AI." December 10, 2024. https://www.theregister.com/2024/12/10/ai_slop_bug_reports/
-3. S. J. Vaughan-Nichols. "FFmpeg to Google: Fund Us or Stop Sending Bugs." The New Stack, November 11, 2025. https://thenewstack.io/ffmpeg-to-google-fund-us-or-stop-sending-bugs/
-4. Google. OSV - Open Source Vulnerabilities. Database and API. https://osv.dev/ ; Google Open Source Blog. "Launching OSV - Better Vulnerability Triage for Open Source." 2021. https://opensource.googleblog.com/2021/02/launching-osv-better-vulnerability.html
-5. GitHub. "GitHub Advisory Database." GitHub Docs. https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/github-advisory-database
-6. Open Source Security Foundation. Criticality Score. Project and source repository. https://openssf.org/projects/criticality-score/ ; https://github.com/ossf/criticality_score
-7. Open Source Security Foundation. OpenSSF Scorecard. Project and source repository. https://openssf.org/scorecard/ ; https://github.com/ossf/scorecard
-8. J. Gottschlich, A. Solar-Lezama, N. Tatbul, M. Carbin, M. Rinard, R. Barzilay, S. Amarasinghe, J. B. Tenenbaum, and T. Mattson. "The Three Pillars of Machine Programming." MAPL, 2018. https://arxiv.org/abs/1803.07244
-9. FIRST. Common Vulnerability Scoring System v3.1: Specification Document. https://www.first.org/cvss/v3.1/specification-document
-10. J. Jacobs et al. "Exploit Prediction Scoring System (EPSS)." Digital Threats: Research and Practice, 2021. https://doi.org/10.1145/3436242
-11. CISA. "Stakeholder-Specific Vulnerability Categorization (SSVC)." https://cisa.gov/ssvc
-12. M. Zimmermann, C.-A. Staicu, C. Tenny, and M. Pradel. "Small World with High Risks: A Study of Security Threats in the npm Ecosystem." USENIX Security, 2019. https://www.usenix.org/conference/usenixsecurity19/presentation/zimmerman
-13. H. Quan et al. "An Empirical Study of Vulnerabilities in Python Packages and Their Detection." MSR, 2026. https://arxiv.org/abs/2509.04260
-14. Python Software Foundation. "BigQuery Datasets." PyPI Docs. https://docs.pypi.org/api/bigquery/
-15. Open Source Insights (deps.dev). https://deps.dev
+- No measurement dated after disclosure (`fim/features.py`).
+- No project in both the development and held-out sets (`fim/cases.py`).
+- Held-out ratings cannot be read until `configs/weights.yaml` matches the `weights-frozen` git tag (`fim/guard.py`).
+- Reviewers never see CVSS, advisory IDs or any signal (`tools/packets/redact.py`).
+- Signals that carry hindsight stay out of the headline view (`fim/signals.py`).

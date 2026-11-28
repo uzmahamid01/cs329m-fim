@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fim"
+version = "0.1.0"
+description = "From Identification to Mitigation: combining public signals to prioritize Python vulnerabilities"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "pandas>=2.0",
+    "pyarrow>=14",
+    "numpy>=1.24",
+    "pyyaml>=6",
+    "cvss>=3.1",
+    "packaging>=23",
+]
+
+[project.optional-dependencies]
+bigquery = ["google-cloud-bigquery>=3.11"]
+dev = ["pytest>=8"]
+llm = ["anthropic>=2"]
+
+[project.scripts]
+fim = "fim.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fim*"]
+
+[tool.setuptools.package-data]
+"fim.demo" = ["page.html", "issues.html"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

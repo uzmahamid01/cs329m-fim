@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- The demo's issue page: paste GitHub issues or pull requests and see them ranked. Served by fim/demo/server.py. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIM Issue Triage</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #1b1f24; --muted: #5d6673; --line: #e2e5ea; --soft: #f0f2f5;
+  --accent: #2f5bd3; --accent-ink: #ffffff; --warn-bg: #fff6e0; --warn-ink: #7a5200; --err-bg: #fdecec; --err-ink: #9b1c1c;
+  --p-cvss: #d1495b; --p-pkg: #2a9d8f; --p-llm: #c2408f;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111418; --panel: #1a1e24; --ink: #e7eaee; --muted: #9aa4b1; --line: #2b313a; --soft: #222831;
+  --accent: #7d9cff; --accent-ink: #0d1117; --warn-bg: #3a2e10; --warn-ink: #f3d48b; --err-bg: #3b1b1b; --err-ink: #ffb4b4;
+  --p-cvss: #f06b7d; --p-pkg: #4fc4b5; --p-llm: #ec79bd;
+}}
+:root[data-theme="dark"] {
+  --bg: #111418; --panel: #1a1e24; --ink: #e7eaee; --muted: #9aa4b1; --line: #2b313a; --soft: #222831;
+  --accent: #7d9cff; --accent-ink: #0d1117; --warn-bg: #3a2e10; --warn-ink: #f3d48b; --err-bg: #3b1b1b; --err-ink: #ffb4b4;
+  --p-cvss: #f06b7d; --p-pkg: #4fc4b5; --p-llm: #ec79bd;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 0 16px 60px; }
+h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0 0 20px; max-width: 780px; }
+.top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px 0 14px; }
+.brand { font-weight: 750; font-size: 18px; letter-spacing: -0.01em; }
+.brand span { color: var(--muted); font-weight: 500; }
+.tabs { display: flex; gap: 4px; background: var(--soft); border-radius: 10px; padding: 3px; }
+.tabs a { padding: 6px 14px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+.tabs a[aria-current="page"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.sub a, .adv a { color: var(--accent); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+label.h { display: block; font-weight: 600; margin-bottom: 6px; }
+textarea { width: 100%; min-height: 120px; resize: vertical; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+textarea:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.hint code { font-size: 12.5px; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.chip { border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-size: 13px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: transparent; color: var(--ink); padding: 7px 12px; font-size: 13.5px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.go { margin-left: auto; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 9px 20px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+.go:disabled { opacity: .6; cursor: progress; }
+.msg { border-radius: 8px; padding: 9px 12px; margin: 8px 0 0; font-size: 14px; }
+.msg.note { background: var(--soft); color: var(--muted); }
+.msg.err { background: var(--err-bg); color: var(--err-ink); }
+.caveat { background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin-bottom: 16px; }
+.caveat b { color: inherit; }
+.orderbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
+.orderbar .lbl, .legend { font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr.main { cursor: pointer; }
+tr.main:hover td { background: var(--soft); }
+.rk { width: 48px; }
+.pos { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--soft); color: var(--accent); font-weight: 750; font-size: 15px; }
+.adv a { font-weight: 600; text-decoration: none; }
+.adv a:hover { text-decoration: underline; }
+.meta, .small { color: var(--muted); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar { display: flex; height: 12px; width: 150px; border-radius: 3px; overflow: hidden; background: var(--soft); margin-top: 4px; }
+.bar span { height: 100%; }
+.dots { letter-spacing: 2px; color: var(--accent); }
+tr.detail td { background: var(--soft); padding: 6px 8px 14px 52px; }
+tr.detail table td, tr.detail table th { border-bottom: 1px solid var(--line); padding: 5px 8px; font-size: 13.5px; }
+.why { margin: 4px 0 10px; font-size: 14px; }
+.empty { color: var(--muted); text-align: center; padding: 30px 0; }
+details.about summary { cursor: pointer; font-weight: 600; }
+details.about li { color: var(--muted); font-size: 14px; }
+@media (max-width: 720px) { .hide-sm { display: none; } .go { margin-left: 0; width: 100%; } tr.detail td { padding-left: 8px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand">FIM <span>· security triage</span></div>
+    <nav class="tabs" aria-label="Pages"><a href="/">Advisories</a><a href="/issues" aria-current="page">GitHub issues</a></nav>
+  </div>
+  <h1>Which new report should you look at first?</h1>
+  <p class="sub">Paste the issues on your plate: plain GitHub issues or pull requests, no advisory or CVSS score needed. An LLM reads each report with the rubric our expert reviewers used; FIM ranks the issues against each other and places each one on the scale of the 40 vulnerabilities in our study.</p>
+
+  <section class="panel">
+    <label class="h" for="inp">GitHub issues or pull requests, one per line (up to 10)</label>
+    <textarea id="inp" spellcheck="false" placeholder="https://github.com/owner/repo/issues/123&#10;owner/repo#45"></textarea>
+    <p class="hint">A link to an issue or pull request, or <code>owner/repo#number</code>. Only public repositories.</p>
+    <div class="row">
+      <button class="chip" data-ex="agronholm/cbor2#204&#10;pyeve/eve#1101&#10;vyperlang/vyper#4488&#10;keylime/keylime#1421&#10;django-cms/django-filer#1507">5 example threads</button>
+      <div class="seg" id="model" role="group" aria-label="Model">
+        <button data-model="gpt-oss-120b" aria-pressed="true" title="OpenAI's open-weight gpt-oss-120b on Groq. Needs GROQ_API_KEY on the server.">gpt-oss-120b · Groq</button>
+        <button data-model="claude" aria-pressed="false" title="Claude Opus 5.5. Needs ANTHROPIC_API_KEY on the server.">Claude</button>
+      </div>
+      <button class="go" id="go">Rank</button>
+    </div>
+    <div id="msgs"></div>
+  </section>
+
+  <div class="caveat"><b>What this can and cannot tell you.</b> A raw issue has no CVSS score and has not been reviewed, so the order comes mostly from the model reading each report with the rubric our expert reviewers used. In our study (published advisories, not raw issues), that reading matched the reviewers far better than CVSS, but the test was exploratory, and nothing here has been checked against reviewers for raw issues. Treat the order as a reading list, not a verdict.</div>
+
+  <section class="panel" id="out" hidden>
+    <div class="orderbar"><span class="lbl">Order by</span>
+      <div class="seg" id="order" role="group" aria-label="Order by">
+        <button data-order="ours_llm" aria-pressed="true" title="Our score plus the model's Priority and Exposure at weight 3 each">Our score + LLM</button>
+        <button data-order="llm" aria-pressed="false" title="The model's Priority rating alone">LLM only</button>
+      </div>
+    </div>
+    <div class="legend"><span><i style="background:var(--p-llm)"></i>LLM reading</span><span><i style="background:var(--p-pkg)"></i>Package signals</span><span><i style="background:var(--p-cvss)"></i>CVSS (none for raw issues)</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>#</th><th>Issue</th><th class="hide-sm">LLM rating</th><th>Score</th><th>On our scale</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="small" id="foot"></p>
+  </section>
+
+  <section class="panel">
+    <details class="about">
+      <summary>How the ranking works</summary>
+      <ul>
+        <li>Each issue's title and text are read from GitHub. The model gets them laid out like the case cards our reviewers rated, with severity statements removed, and is told the report is unreviewed and may not be a security problem.</li>
+        <li>It answers the reviewers' rubric: Priority, Impact, Exploitability and Exposure (how likely projects are to have the affected code path active), each 1–5.</li>
+        <li><b>Our score + LLM</b>: the frozen weights of our study (CVSS 3, downloads 1, commits ½, days since release ½, earlier advisories 1) plus the model's Priority and Exposure at weight 3 each. Raw issues have no CVSS, so its weight is shared among the rest.</li>
+        <li><b>On our scale</b>: where the issue would sit among the 40 study vulnerabilities, scored the same way, with the same model's ratings of those 40 cases. "Could be" shows how far it could move if a CVSS score existed.</li>
+        <li>Issues from one package share downloads, commits, release age and earlier advisories, so within one package only the model's reading separates them.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const store = {get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+                 set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
+  let data = null, order = "ours_llm", model = store.get("fim-model") === "claude" ? "claude" : "gpt-oss-120b", open = new Set();
+  const q0 = new URLSearchParams(location.search).get("model");
+  if (q0 === "claude" || q0 === "gpt-oss-120b") model = q0;
+  document.querySelectorAll("#model button").forEach(x => x.setAttribute("aria-pressed", x.dataset.model === model));
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const fmt = x => x == null ? "—" : Math.abs(x) >= 1000 ? Math.round(x).toLocaleString() : (Number.isInteger(x) ? String(x) : x.toFixed(2));
+
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { $("inp").value = b.dataset.ex.replace(/&#10;/g, "\n"); });
+  document.querySelectorAll("#model button").forEach(b => b.onclick = () => {
+    model = b.dataset.model; store.set("fim-model", model);
+    document.querySelectorAll("#model button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  });
+  document.querySelectorAll("#order button").forEach(b => b.onclick = () => {
+    order = b.dataset.order;
+    document.querySelectorAll("#order button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    draw();
+  });
+  $("go").onclick = run;
+
+  async function run() {
+    const inputs = $("inp").value.split("\n").map(s => s.trim()).filter(Boolean);
+    if (!inputs.length) return;
+    $("go").disabled = true; $("go").textContent = "Reading issues…"; $("msgs").innerHTML = "";
+    try {
+      const r = await fetch("/api/issues", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({inputs, model})});
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || r.statusText);
+      data = d; open = new Set();
+      $("msgs").innerHTML = (d.notes || []).map(n => `<p class="msg note">${esc(n)}</p>`).join("") +
+                            (d.errors || []).map(e => `<p class="msg err">${esc(e)}</p>`).join("");
+      $("out").hidden = !d.results.length;
+      draw();
+    } catch (e) {
+      $("msgs").innerHTML = `<p class="msg err">${esc(e.message)}</p>`;
+    } finally {
+      $("go").disabled = false; $("go").textContent = "Rank";
+    }
+  }
+
+  function dots(n) { return n == null ? "—" : "●".repeat(n) + "○".repeat(5 - n); }
+
+  function draw() {
+    if (!data) return;
+    const rows = [...data.results].sort((a, b) => a.positions[order] - b.positions[order] || b.score - a.score);
+    const max = Math.max(...data.results.map(r => r.score), 1e-9);
+    $("rows").innerHTML = rows.map(r => {
+      const p = r.parts, w = k => (100 * (p[k] || 0) / max).toFixed(1);
+      const sc = r.scale, range = sc.range ? `<div class="small">could be #${sc.range.best}–#${sc.range.worst} with a CVSS score</div>` : "";
+      const main = `<tr class="main" data-id="${esc(r.id)}">
+        <td class="rk"><span class="pos">${r.positions[order]}</span></td>
+        <td class="adv"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>
+          <div class="meta">${esc(r.id)} · ${esc(r.kind)} · ${esc(r.state)} · opened ${esc(r.opened)}${r.package ? " · PyPI " + esc(r.package) : ""}</div></td>
+        <td class="hide-sm num">Priority <span class="dots" title="${r.llm.priority} of 5">${dots(r.llm.priority)}</span><br>
+          <span class="small">Exposure ${r.llm.exposure}/5 · Impact ${r.llm.impact}/5</span></td>
+        <td class="num">${r.score.toFixed(3)}<div class="bar"><span style="width:${w("LLM")}%;background:var(--p-llm)"></span><span style="width:${w("package signals")}%;background:var(--p-pkg)"></span><span style="width:${w("CVSS")}%;background:var(--p-cvss)"></span></div></td>
+        <td class="num">#${sc.position} of ${sc.size}${range}
+          <div class="small">Priority above ${Math.round(100 * sc.priority_percentile)}% of study cases</div></td></tr>`;
+      if (!open.has(r.id)) return main;
+      const sig = r.signals.map(s => `<tr><td>${esc(s.label)}</td><td class="num">${fmt(s.raw)}</td>
+        <td class="num">${s.percentile == null ? "—" : Math.round(100 * s.percentile) + "%"}</td><td class="small">${esc(s.note)}</td></tr>`).join("");
+      return main + `<tr class="detail"><td colspan="5">
+        <p class="why"><b>Model's reason:</b> ${esc(r.llm.notes)}</p>
+        <p class="small">Exploitability ${r.llm.exploitability}/5 · confidence ${r.llm.confidence}/3${r.llm.recognized ? " · says it recognizes this issue" : ""}${r.labels.length ? " · labels: " + r.labels.map(esc).join(", ") : ""}</p>
+        <table><thead><tr><th>Signal</th><th>Value today</th><th>Percentile</th><th>Source</th></tr></thead><tbody>${sig}</tbody></table>
+      </td></tr>`;
+    }).join("");
+    document.querySelectorAll("tr.main").forEach(tr => tr.onclick = e => {
+      if (e.target.closest("a")) return;
+      const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw();
+    });
+    $("foot").textContent = `Rated by ${data.model === "claude" ? "Claude Opus 5.5" : "gpt-oss-120b on Groq"}. Equal values share a position. Click a row for the model's reason and the signal values.`;
+  }
+
+  const q = new URLSearchParams(location.search).get("q");
+  if (q) { $("inp").value = q; run(); }
+})();
+</script>
+</body>
+</html>

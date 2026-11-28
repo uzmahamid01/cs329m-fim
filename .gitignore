@@ -1,0 +1,21 @@
+.DS_Store
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+# API keys
+.env
+
+# Cached API responses and cloned repos are large and reproducible.
+data/raw/
+# Sealed held-out labels must never be committed before the weights-frozen tag.
+data/labels/sealed/
+feed/index.html
+
+# Built team review page (regenerate with python -m tools.review.build)
+tools/review/dist/
+# Reviewer packets and their code key (regenerate with python -m tools.packets.build)
+data/packets/
+
+# Personal notes and retired docs (not part of the submission)
+personal/

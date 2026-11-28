@@ -1,0 +1,20 @@
+# The small, hand-picked set of settings `fim tune` compares on development cases only.
+# Keep this list short: every extra setting is another chance to overfit ~15 dev cases.
+- name: equal-rank
+  normalization: rank
+  weights: {severity: 1, reach: 1, maintainer_activity: 1, security_practices: 1, vulnerability_history: 1, community_votes: 1}
+- name: equal-minmax
+  normalization: minmax
+  weights: {severity: 1, reach: 1, maintainer_activity: 1, security_practices: 1, vulnerability_history: 1, community_votes: 1}
+- name: severity-reach-heavy
+  normalization: rank
+  weights: {severity: 2, reach: 2, maintainer_activity: 1, security_practices: 1, vulnerability_history: 1, community_votes: 1}
+- name: severity-heavy
+  normalization: rank
+  weights: {severity: 3, reach: 1, maintainer_activity: 1, security_practices: 1, vulnerability_history: 1, community_votes: 1}
+- name: project-health-heavy
+  normalization: rank
+  weights: {severity: 1, reach: 1, maintainer_activity: 2, security_practices: 2, vulnerability_history: 1, community_votes: 1}
+- name: no-votes
+  normalization: rank
+  weights: {severity: 1, reach: 1, maintainer_activity: 1, security_practices: 1, vulnerability_history: 1}

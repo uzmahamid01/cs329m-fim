@@ -1,0 +1,18 @@
+# Chosen by `fim tune` on development cases: severity-heavy.
+# Freeze: git add configs/weights.yaml && git commit -m 'Freeze weights' && git tag weights-frozen
+normalization: rank
+missing: redistribute
+weights:
+  severity: 3
+  reach: 1
+  maintainer_activity: 1
+  security_practices: 1
+  vulnerability_history: 1
+  community_votes: 1
+stability:
+  perturbation: 0.25
+  samples: 1000
+  unstable_band:
+  - 0.2
+  - 0.8
+  seed: 0

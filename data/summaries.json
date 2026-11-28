@@ -1,0 +1,2879 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "effort": "medium",
+ "view": "primary",
+ "cases": {
+  "C001": {
+   "summary": "An attacker can cause a denial\u2011of\u2011service crash in any service that uses cbor2 to decode CBOR data by providing a sufficiently large object. The exploit only requires sending a long enough CBOR payload, and it affects installations of cbor2 versions\u202f5.5.1\u202fthrough\u202f5.6.1. The scoring system placed this advisory at 21\u202fof\u202f40 with a combined score of\u202f0.504 because the CVSS of\u202f7.5 and high recent download volume raise its priority, while the very recent release, modest recent commit activity and lack of prior advisories keep the overall rank moderate.",
+   "claims": [
+    {
+     "claim": "An attacker can crash a service using cbor2 to parse a CBOR binary by sending a long enough object.",
+     "source": "advisory",
+     "quote": "An attacker can crash a service using cbor2 to parse a CBOR binary by sending a long enough object.",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The attacker needs to send a long enough object to trigger the crash.",
+     "source": "advisory",
+     "quote": "An attacker can crash a service using cbor2 to parse a CBOR binary by sending a long enough object.",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The vulnerability affects cbor2 versions >=5.5.1 and <5.6.2.",
+     "source": "advisory",
+     "quote": "Affected versions: >=5.5.1, <5.6.2",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Our ranking: position 21 of 40, combined score 0.504",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 21 of 40, combined score 0.504",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score: 7.50; adds 0.301 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "7.50; adds 0.301",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads (30 days before disclosure): 1,160,063; adds 0.098 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "1,160,063; adds 0.098",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits (90 days before disclosure): 47; adds 0.053 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "47; adds 0.053",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release: 0; adds 0.015 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "0; adds 0.015",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories: 0; adds 0.036 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "0; adds 0.036",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 1323,
+   "output_tokens": 1612
+  },
+  "C002": {
+   "summary": "An attacker can upload a specially crafted image file to a group, organization, or user profile that, when executed, can send arbitrary requests to the CKAN server. If an administrator later opens the file, the code can cause privilege escalation for the original submitter. Exploitation requires the attacker to be a registered user of the site. The scoring system placed this case at position 27 of 40 with a combined score of 0.415, reflecting a CVSS base score of 7.30, low recent download volume, many prior advisories, and a release that was just issued.",
+   "claims": [
+    {
+     "claim": "A specially crafted file can be uploaded that when executed could send arbitrary requests to the server",
+     "source": "advisory",
+     "quote": "Using a specially crafted file, a user could potentially upload a file containing code that when executed could send arbitrary requests to the server",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "If an administrator opens the uploaded file it could lead to escalation of privileges for the original submitter",
+     "source": "advisory",
+     "quote": "If that file was opened by an administrator, it could lead to escalation of privileges of the original submitter or other malicious actions",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Exploitation requires the attacker to be a registered user",
+     "source": "advisory",
+     "quote": "Users must have been registered to the site to exploit this vulnerability",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Ranking position and combined score",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 27 of 40, combined score 0.415",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "7.30",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads in the 30 days before disclosure",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "6,332",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Number of prior advisories",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "8",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "0",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 1104,
+   "output_tokens": 1677
+  },
+  "C003": {
+   "summary": "The vulnerability means an attacker can brute\u2011force user credentials because Flask\u2011AppBuilder provides no rate limiting on database logins. It affects installations of Flask\u2011AppBuilder versions earlier than 4.3.0 that use database authentication. The scoring system placed this advisory at position\u202f5 of\u202f40 with a combined score of\u202f0.679, driven by a high CVSS\u202f7.5, large recent download count, several prior advisories, and relatively few recent commits.",
+   "claims": [
+    {
+     "claim": "An attacker can brute\u2011force user credentials due to lack of rate limiting.",
+     "source": "advisory",
+     "quote": "Lack of rate limiting will allow an attacker to brute-force user credentials.",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The issue applies to versions earlier than 4.3.0.",
+     "source": "advisory",
+     "quote": "Affected versions: <4.3.0",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The fix applies only to database authentication.",
+     "source": "advisory",
+     "quote": "Will apply only to database authentication.",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The advisory was ranked 5th of 40 with a combined score of 0.679.",
+     "source": "signals",
+     "quote": "[ranking] Our ranking: position 5 of 40, combined score 0.679",
+     "measure": "ranking",
+     "value": "position 5 of 40, combined score 0.679",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score is 7.50, contributing 0.301 to the score.",
+     "source": "signals",
+     "quote": "[cvss] CVSS base score: 7.50; position 13 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.301 to the score",
+     "measure": "cvss",
+     "value": "7.50; position 13 of 40; adds 0.301",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The package had 6,349,775 downloads in the 30 days before disclosure, adding 0.120 to the score.",
+     "source": "signals",
+     "quote": "[downloads_30d] Downloads (30 days before disclosure): 6,349,775; position 12 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.120 to the score",
+     "measure": "downloads_30d",
+     "value": "6,349,775; position 12 of 40; adds 0.120",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "There were 17 commits in the 90 days before disclosure, adding 0.068 to the score.",
+     "source": "signals",
+     "quote": "[commits_90d] Commits (90 days before disclosure): 17; position 8 of 40 (1 = most urgent on this signal, lower raises priority); adds 0.068 to the score",
+     "measure": "commits_90d",
+     "value": "17; position 8 of 40; adds 0.068",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Six earlier advisories contributed 0.120 to the score.",
+     "source": "signals",
+     "quote": "[prior_advisories] Earlier advisories: 6; position 12 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.120 to the score",
+     "measure": "prior_advisories",
+     "value": "6; position 12 of 40; adds 0.120",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 859,
+   "output_tokens": 1841
+  },
+  "C004": {
+   "summary": "The vulnerability lets a non\u2011authenticated attacker enumerate existing usernames by measuring login response times. Exploitation requires sending brute\u2011force login requests and observing timing differences, and it affects deployments of Flask\u2011AppBuilder version\u202f4.5.3 or earlier when used with Werkzeug\u202f3.0.0 or newer. The scoring system placed the case at position\u202f25 of\u202f40 with a combined score of\u202f0.432 because the CVSS base score is low (3.70) but the package has very high recent download volume, many prior advisories, a recent release, and few recent commits, which together raise its priority.",
+   "claims": [
+    {
+     "claim": "Allows for a non authenticated user to enumerate existing usernames by timing the response time from the server when brute forcing requests to login.",
+     "source": "advisory",
+     "quote": "Allows for a non authenticated user to enumerate existing usernames by timing the response time from the server when brute forcing requests to login.",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "User enumeration in database authentication in Flask-AppBuilder <= 4.5.3 and werkzeug >= 3.0.0.",
+     "source": "advisory",
+     "quote": "User enumeration in database authentication in Flask-AppBuilder <= 4.5.3 and werkzeug >= 3.0.0.",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Our ranking: position 25 of 40, combined score 0.432",
+     "source": "signals",
+     "quote": "Our ranking: position 25 of 40, combined score 0.432",
+     "measure": "ranking",
+     "value": "position 25 of 40, combined score 0.432",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score: 3.70; position 37 of 40",
+     "source": "signals",
+     "quote": "CVSS base score: 3.70; position 37 of 40",
+     "measure": "cvss",
+     "value": "3.70",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads (30 days before disclosure): 10,626,749; position 7 of 40",
+     "source": "signals",
+     "quote": "Downloads (30 days before disclosure): 10,626,749; position 7 of 40",
+     "measure": "downloads_30d",
+     "value": "10626749",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits (90 days before disclosure): 14; position 5 of 40",
+     "source": "signals",
+     "quote": "Commits (90 days before disclosure): 14; position 5 of 40",
+     "measure": "commits_90d",
+     "value": "14",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release: 3; position 21 of 40",
+     "source": "signals",
+     "quote": "Days since last release: 3; position 21 of 40",
+     "measure": "days_since_release",
+     "value": "3",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories: 11; position 7 of 40",
+     "source": "signals",
+     "quote": "Earlier advisories: 11; position 7 of 40",
+     "measure": "prior_advisories",
+     "value": "11",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 844,
+   "output_tokens": 1596
+  },
+  "C005": {
+   "summary": "An exponential regular expression denial\u2011of\u2011service can be triggered in eth\u2011account when an attacker can provide arbitrary input to the encode_structured_data method. This affects any project using eth\u2011account versions earlier than 0.5.9. The scoring system placed the advisory at position 30 of 40 (combined score 0.394) because its moderate CVSS score, high recent download count, modest recent commit activity, short time since the last release, and lack of prior advisories together yielded a mid\u2011range priority.",
+   "claims": [
+    {
+     "claim": "An exponential ReDoS (Regular Expression Denial of Service) can be triggered ... when an attacker is able to supply arbitrary input to the encode_structured_data method",
+     "source": "advisory",
+     "quote": "An exponential ReDoS (Regular Expression Denial of Service) can be triggered ... when an attacker is able to supply arbitrary input to the encode_structured_data method",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions: <0.5.9",
+     "source": "advisory",
+     "quote": "Affected versions: <0.5.9",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Our ranking: position 30 of 40, combined score 0.394",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 30 of 40, combined score 0.394",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score: 5.90; position 28 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.154 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "5.90; position 28 of 40; adds 0.154",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads (30 days before disclosure): 531,011; position 18 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.094 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "531,011; position 18 of 40; adds 0.094",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits (90 days before disclosure): 30; position 12 of 40 (1 = most urgent on this signal, lower raises priority); adds 0.060 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "30; position 12 of 40; adds 0.060",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release: 5; position 15 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.050 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "5; position 15 of 40; adds 0.050",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories: 0; position 23 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.036 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "0; position 23 of 40; adds 0.036",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 801,
+   "output_tokens": 1680
+  },
+  "C006": {
+   "summary": "Keylime's registrar can be taken offline by an attacker who simply opens a TLS connection on the default port 8891, which blocks all subsequent legitimate connections. While the connection remains open the registrar cannot serve any agents or tenants, though the verifier component is unaffected. The advisory\u2019s CVSS 7.5 score together with low recent download numbers, moderate recent commit activity, zero days since the last release, and three prior advisories resulted in a combined score of 0.462 and a ranking of 23\u202fof\u202f40.",
+   "claims": [
+    {
+     "claim": "An attacker can cause denial of service by opening a TLS connection on port 8891, blocking further connections.",
+     "source": "advisory",
+     "quote": "opens a connection to the TLS port (by default, port `8891`) blocking further, legitimate connections",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "When the connection stays open the registrar is blocked and cannot serve agents or tenants.",
+     "source": "advisory",
+     "quote": "As long as the connection is open, the `registrar` is blocked and cannot serve any further clients (`agents` and `tenants`)",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The verifier component is not affected by this issue.",
+     "source": "advisory",
+     "quote": "The problem does not affect the `verifier`",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The case is ranked 23 of 40 with a combined score of 0.462.",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 23 of 40, combined score 0.462",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The CVSS base score is 7.50, adding 0.301 to the score.",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "7.50",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads in the 30 days before disclosure were 1,107, adding 0.004 to the score.",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "1,107",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "There were 95 commits in the 90 days before disclosure, adding 0.032 to the score.",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "95",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since the last release were 0, adding 0.015 to the score.",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "0",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "There were 3 earlier advisories, adding 0.109 to the score.",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "3",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 883,
+   "output_tokens": 1786
+  },
+  "C007": {
+   "summary": "WebOb normalizes the Location header using urljoin, which can be tricked into replacing the original hostname with one supplied after a leading \u201c//\u201d, resulting in an open redirect. An attacker only needs to control the redirect URL value so that it begins with \u201c//attacker.com\u201d to cause the user\u2019s browser to be sent to the attacker\u2019s site. All installations using WebOb versions earlier than 1.8.8, especially those that set a location on a Response object, are vulnerable. The scoring system placed this case at position\u202f26 of\u202f40 with a combined score of\u202f0.422 because it has a moderate CVSS\u202f6.10, very high recent download volume, a low number of recent commits, zero days since the last release, and no prior advisories.",
+   "claims": [
+    {
+     "claim": "The bug can redirect a user from the original site to an attacker\u2011controlled site",
+     "source": "advisory",
+     "quote": "Which redirects from `example.org` where we want the user to stay to `attacker.com`",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The attacker can cause the redirect by supplying a Location value that starts with \u201c//\u201d",
+     "source": "advisory",
+     "quote": "urljoin will then use that hostname from the second part as the hostname replacing the original one",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions are those earlier than 1.8.8",
+     "source": "advisory",
+     "quote": "Affected versions: <1.8.8",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Any use of the Response class that includes a location header is impacted",
+     "source": "advisory",
+     "quote": "Any use of the `Response` class that includes a `location`",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Ranking position 26 of 40 with combined score 0.422",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 26 of 40, combined score 0.422",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score 6.10 adds 0.173 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "6.10; position 26 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.173 to the score",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads in the 30 days before disclosure were 5,628,795 adding 0.115",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "5,628,795; position 13 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.115 to the score",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "There were 4 commits in the 90 days before disclosure adding 0.082",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "4; position 1 of 40 (1 = most urgent on this signal, lower raises priority); adds 0.082 to the score",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release was 0 adding 0.015",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "0; position 26 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.015 to the score",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "There were no prior advisories adding 0.036",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "0; position 23 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.036 to the score",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 1143,
+   "output_tokens": 2181
+  },
+  "C008": {
+   "summary": "A heap buffer overflow in LIEF::MachO::BinaryParser::parse_dyldinfo_generic_bind can be triggered by a crafted MachO file, allowing an attacker to cause a denial\u2011of\u2011service. The attacker only needs to supply such a malicious MachO file to the library. The flaw affects any user of the LIEF package version earlier than 0.12.3. The scoring system placed the case at position 19 of 40 with a combined score of 0.530 because of a moderate CVSS score (6.50), a high recent download count (222,125), a modest recent commit count (68), a short time since the last release (16 days), and a relatively high number of prior advisories (8).",
+   "claims": [
+    {
+     "claim": "The vulnerability is a heap buffer overflow that allows attackers to cause a denial\u2011of\u2011service via a crafted MachO file.",
+     "source": "advisory",
+     "quote": "heap buffer overflow ... allows attackers to cause a Denial of Service (DoS) via a crafted MachO file",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "An attacker needs a crafted MachO file to exploit the bug.",
+     "source": "advisory",
+     "quote": "via a crafted MachO file",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions are earlier than 0.12.3.",
+     "source": "advisory",
+     "quote": "Affected versions: <0.12.3",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Our ranking: position 19 of 40, combined score 0.530.",
+     "source": "signals",
+     "quote": "Our ranking: position 19 of 40, combined score 0.530",
+     "measure": "ranking",
+     "value": "position 19 of 40, combined score 0.530",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score is 6.50.",
+     "source": "signals",
+     "quote": "CVSS base score: 6.50",
+     "measure": "cvss",
+     "value": "6.50",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads in the 30 days before disclosure were 222,125.",
+     "source": "signals",
+     "quote": "Downloads (30 days before disclosure): 222,125",
+     "measure": "downloads_30d",
+     "value": "222,125",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits in the 90 days before disclosure were 68.",
+     "source": "signals",
+     "quote": "Commits (90 days before disclosure): 68",
+     "measure": "commits_90d",
+     "value": "68",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since the last release were 16.",
+     "source": "signals",
+     "quote": "Days since last release: 16",
+     "measure": "days_since_release",
+     "value": "16",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "There were 8 earlier advisories.",
+     "source": "signals",
+     "quote": "Earlier advisories: 8",
+     "measure": "prior_advisories",
+     "value": "8",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 786,
+   "output_tokens": 1785
+  },
+  "C009": {
+   "summary": "Versions of PyMongo before 4.6.3 allow an out\u2011of\u2011bounds read in the bson module. An attacker who can supply a crafted payload can force the parser to deserialize unmanaged memory, causing an exception. The scoring placed this case at position 31 of 40 with a combined score of 0.361 because the CVSS is modest (4.70) while the package has very high recent downloads, few recent commits, zero days since the last release, and one prior advisory.",
+   "claims": [
+    {
+     "claim": "Versions of the package pymongo before 4.6.3 are vulnerable",
+     "source": "advisory",
+     "quote": "Versions of the package pymongo before 4.6.3 are vulnerable...",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Using the crafted payload the attacker could force the parser to deserialize unmanaged memory",
+     "source": "advisory",
+     "quote": "Using the crafted payload the attacker could force the parser to deserialize unmanaged memory",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "An attacker needs a crafted payload",
+     "source": "advisory",
+     "quote": "Using the crafted payload...",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Our ranking: position 31 of 40, combined score 0.361",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 31 of 40, combined score 0.361",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score: 4.70",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "4.70",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads (30 days before disclosure): 29,724,585",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "29,724,585",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits (90 days before disclosure): 100",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "100",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release: 0",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "0",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories: 1",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "1",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 833,
+   "output_tokens": 1385
+  },
+  "C010": {
+   "summary": "The vulnerability in Eve\u2019s `io/mongo/parser.py` lets a remote attacker execute arbitrary code by injecting malicious code into the `where` query parameter. Exploitation requires only sending a crafted `where` parameter to a vulnerable server running Eve versions prior to 0.7.5. The scoring placed this case at position 10 of 40 because its CVSS score of 9.80 gives it a large boost, while relatively low recent download numbers and moderate activity metrics keep its overall priority moderate.",
+   "claims": [
+    {
+     "claim": "The vulnerability allows remote attackers to execute arbitrary code via Code Injection in the `where` parameter.",
+     "source": "advisory",
+     "quote": "allows remote attackers to execute arbitrary code via Code Injection in the `where` parameter",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Exploitation requires a crafted `where` parameter.",
+     "source": "advisory",
+     "quote": "via Code Injection in the `where` parameter",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions are those less than 0.7.5.",
+     "source": "advisory",
+     "quote": "Affected versions: <0.7.5",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Ranking position and combined score",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 10 of 40, combined score 0.637",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score and its position",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "CVSS base score: 9.80; position 1 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads in the 30 days before disclosure and its position",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "Downloads (30 days before disclosure): 3,015; position 36 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits in the 90 days before disclosure and its position",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "Commits (90 days before disclosure): 81; position 21 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release and its position",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "Days since last release: 63; position 5 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Number of earlier advisories and its position",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "Earlier advisories: 0; position 23 of 40",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 788,
+   "output_tokens": 1360
+  },
+  "C011": {
+   "summary": "The storage allocator overflow lets an attacker overwrite the contract\u2019s\u202fowner\u202fvariable. The attacker can do this by calling the\u202ffoo(uint256,uint256)\u202ffunction with crafted calldata containing an oversized index and data value. Any contract compiled with Vyper versions earlier than\u202f0.3.8\u202fis vulnerable. The case ranked 11 of\u202f40 because its CVSS\u202f7.5 score, relatively high download count, long time since the last release, many prior advisories, and moderate recent commit activity together yielded a combined score of\u202f0.635.",
+   "claims": [
+    {
+     "claim": "The storage allocator does not guard against allocation overflows.",
+     "source": "advisory",
+     "quote": "The storage allocator does not guard against allocation overflows.",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "An attacker can overwrite the owner variable by calling this contract with calldata...",
+     "source": "advisory",
+     "quote": "An attacker can overwrite the owner variable by calling this contract with calldata: 0x04bc52f8 ...",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions: <0.3.8",
+     "source": "advisory",
+     "quote": "Affected versions: <0.3.8",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Ranking position and combined score",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 11 of 40, combined score 0.635",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "7.50",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads in the 30 days before disclosure",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "48,825",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits in the 90 days before disclosure",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "48",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "220",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Number of earlier advisories",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "11",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 1008,
+   "output_tokens": 1482
+  },
+  "C012": {
+   "summary": "The vulnerability lets a Vyper contract evaluate the iterator expression of a for\u2011loop more than once, allowing reads that consume side\u2011effects from the loop body and causing unexpected behavior. An attacker who can supply or influence such an iterator (for example a function that reads a storage variable updated inside the loop) can trigger the double evaluation. The issue affects contracts compiled with Vyper versions earlier than\u202f0.4.1. The scoring system placed it near the bottom (position\u202f37 of\u202f40) because it has a low CVSS score, modest recent download and commit activity, and many prior advisories, giving it a combined score of\u202f0.286.",
+   "claims": [
+    {
+     "claim": "Multiple evaluation of a single expression is possible in the iterator target of a for loop... may interleave reads with writes in the loop body",
+     "source": "advisory",
+     "quote": "Multiple evaluation of a single expression is possible in the iterator target of a for loop... may interleave reads with writes in the loop body",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "it can consume side effects produced in the loop body (e.g. read a storage variable updated in the loop body)",
+     "source": "advisory",
+     "quote": "it can consume side effects produced in the loop body (e.g. read a storage variable updated in the loop body)",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions: <0.4.1",
+     "source": "advisory",
+     "quote": "Affected versions: <0.4.1",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "ranking position and combined score",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 37 of 40, combined score 0.286",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score and position",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "2.30; position 40 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads in the 30 days before disclosure and position",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "108,002; position 24 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits in the 90 days before disclosure and position",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "57; position 19 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release and position",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "0; position 26 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Number of earlier advisories and position",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "39; position 3 of 40",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 1720,
+   "output_tokens": 1463
+  },
+  "C013": {
+   "summary": "The vulnerability lets an attacker bypass the multi\u2011factor authentication by using Django\u2019s unprotected admin login view. It only affects installations that run django\u2011mfa3 versions earlier than\u202f0.5.0 together with django.contrib.admin and that have not otherwise blocked access to the admin login page. The case is ranked 32 of 40 with a combined score of 0.357 because, despite a CVSS of\u202f7.30, the package had only 1,560 recent downloads, 15 recent commits, was released 0\u202fdays ago, and has no prior advisories.",
+   "claims": [
+    {
+     "claim": "The vulnerability lets an attacker bypass the multi\u2011factor authentication by using Django\u2019s unprotected admin login view.",
+     "source": "advisory",
+     "quote": "so the multi factor authentication can be bypassed",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "It only affects installations that run django\u2011mfa3 versions earlier than\u202f0.5.0 together with django.contrib.admin and that have not otherwise blocked access to the admin login page.",
+     "source": "advisory",
+     "quote": "You are affected if you have activated both django-mfa3 (< 0.5.0) and django.contrib.admin and have not taken any other measures to prevent users from accessing the admin login view",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The case is ranked 32 of 40 with a combined score of 0.357.",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 32 of 40, combined score 0.357",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Its CVSS base score is 7.30.",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "7.30",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "It had 1,560 downloads in the 30\u202fdays before disclosure.",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "1560",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "There were 15 commits in the 90\u202fdays before disclosure.",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "15",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The last release was 0\u202fdays ago.",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "0",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "There were no earlier advisories.",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "0",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 960,
+   "output_tokens": 2256
+  },
+  "C014": {
+   "summary": "The vulnerability allows an attacker to upload arbitrary files and achieve stored cross\u2011site scripting, requiring only the ability to submit a file upload. It affects any site using django\u2011filer versions earlier than 3.3.0. The scoring system placed this case near the bottom (rank 34 of 40) because its CVSS score is moderate (5.5), it has a high download count but few recent commits and no prior advisories, resulting in a low combined score of 0.342.",
+   "claims": [
+    {
+     "claim": "allows an attacker to upload arbitrary files and achieve stored cross\u2011site scripting",
+     "source": "advisory",
+     "quote": "Unrestricted Upload of File with Dangerous Type... Stored XSS",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "requires only the ability to submit a file upload",
+     "source": "advisory",
+     "quote": "Unrestricted Upload of File with Dangerous Type",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "affects any site using django\u2011filer versions earlier than 3.3.0",
+     "source": "advisory",
+     "quote": "Affected versions: <3.3.0",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "ranking position and combined score",
+     "source": "signals",
+     "quote": "[ranking] Our ranking: position 34 of 40, combined score 0.342",
+     "measure": "ranking",
+     "value": "position 34 of 40, combined score 0.342",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score and position",
+     "source": "signals",
+     "quote": "[cvss] CVSS base score: 5.50; position 29 of 40",
+     "measure": "cvss",
+     "value": "5.50; position 29 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "download count and position",
+     "source": "signals",
+     "quote": "[downloads_30d] Downloads (30 days before disclosure): 110,095; position 23 of 40",
+     "measure": "downloads_30d",
+     "value": "110,095; position 23 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "commit count and position",
+     "source": "signals",
+     "quote": "[commits_90d] Commits (90 days before disclosure): 13; position 4 of 40",
+     "measure": "commits_90d",
+     "value": "13; position 4 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "days since last release and position",
+     "source": "signals",
+     "quote": "[days_since_release] Days since last release: 0; position 26 of 40",
+     "measure": "days_since_release",
+     "value": "0; position 26 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "earlier advisories count and position",
+     "source": "signals",
+     "quote": "[prior_advisories] Earlier advisories: 0; position 23 of 40",
+     "measure": "prior_advisories",
+     "value": "0; position 23 of 40",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 855,
+   "output_tokens": 1786
+  },
+  "C015": {
+   "summary": "The vulnerability lets an attacker send spoofed e\u2011mails with fake sender addresses by using SMTP smuggling. Exploiting it requires a suitable SMTP server constellation to reach inbound or receiving aiosmtpd instances. It affects deployments running aiosmtpd versions earlier than 1.4.5. The scoring system placed it at position 35 of 40 because its moderate CVSS score, high recent download volume, many recent commits, short time since the last release, and lack of prior advisories yielded a low combined priority score.",
+   "claims": [
+    {
+     "claim": "The vulnerability lets an attacker send spoofed e\u2011mails with fake sender addresses by using SMTP smuggling.",
+     "source": "advisory",
+     "quote": "By exploiting SMTP smuggling, an attacker may send smuggle/spoof e-mails with fake sender addresses, allowing advanced phishing attacks.",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Exploiting it requires a suitable SMTP server constellation to reach inbound or receiving aiosmtpd instances.",
+     "source": "advisory",
+     "quote": "With the right SMTP server constellation, an attacker can send spoofed e-mails to inbound/receiving aiosmtpd instances.",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "It affects deployments running aiosmtpd versions earlier than 1.4.5.",
+     "source": "advisory",
+     "quote": "Affected versions: <1.4.5",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Our ranking: position 35 of 40, combined score 0.331",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 35 of 40, combined score 0.331",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score: 5.30; adds 0.096 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "5.30; adds 0.096",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads (30 days before disclosure): 162,628; adds 0.077 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "162,628; adds 0.077",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits (90 days before disclosure): 33; adds 0.058 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "33; adds 0.058",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release: 8; adds 0.064 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "8; adds 0.064",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories: 0; adds 0.036 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "0; adds 0.036",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 949,
+   "output_tokens": 1846
+  },
+  "C016": {
+   "summary": "A dependency\u2011confusion flaw in pipreqs\u202f0.3.0\u20110.4.11 lets an attacker execute arbitrary code by uploading a crafted PyPI package to the repository server the tool uses. Exploitation requires the attacker to be able to publish such a malicious package to that server. The vulnerability affects all installations of pipreqs version\u202f\u2265\u202f0.3.0 and\u202f<\u202f0.4.12, and it was ranked first among 40 cases because of its critical CVSS score, high recent download volume, relatively few recent commits, a moderate age since the last release, and no prior advisories.",
+   "claims": [
+    {
+     "claim": "allows attackers to execute arbitrary code via uploading a crafted PyPI package to the chosen repository server",
+     "source": "advisory",
+     "quote": "allows attackers to execute arbitrary code via uploading a crafted PyPI package to the chosen repository server",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "requires the attacker to upload a crafted PyPI package to the repository server",
+     "source": "advisory",
+     "quote": "allows attackers to execute arbitrary code via uploading a crafted PyPI package to the chosen repository server",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "affects pipreqs versions >=0.3.0, <0.4.12",
+     "source": "advisory",
+     "quote": "Affected versions: >=0.3.0, <0.4.12",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "ranking position 1 of 40, combined score 0.763",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 1 of 40, combined score 0.763",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score 9.80 adds 0.468 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "CVSS base score: 9.80; position 1 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.468 to the score",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads 30 days before disclosure 1,406,553 adds 0.103 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "Downloads (30 days before disclosure): 1,406,553; position 16 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.103 to the score",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits 90 days before disclosure 12 adds 0.079 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "Commits (90 days before disclosure): 12; position 3 of 40 (1 = most urgent on this signal, lower raises priority); adds 0.079 to the score",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release 77 adds 0.077 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "Days since last release: 77; position 4 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.077 to the score",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories 0 adds 0.036 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "Earlier advisories: 0; position 23 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.036 to the score",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 818,
+   "output_tokens": 1679
+  },
+  "C017": {
+   "summary": "The task instance details page in Apache Airflow\u2019s UI is vulnerable to stored cross\u2011site scripting, allowing an attacker to execute arbitrary JavaScript in the browser of any user who views that page. The flaw exists in all Airflow versions earlier than 2.6.0, so any deployment running those versions is affected. The scoring system placed this advisory at position 22 of 40 with a combined score of 0.479 because it has a moderate CVSS 5.40, very high recent download numbers, a large number of prior advisories, and relatively few recent commits and a short time since the last release.",
+   "claims": [
+    {
+     "claim": "Task instance details page in the UI is vulnerable to stored cross-site scripting.",
+     "source": "advisory",
+     "quote": "Task instance details page in the UI is vulnerable to stored cross-site scripting.",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "This issue affects Apache Airflow before 2.6.0.",
+     "source": "advisory",
+     "quote": "This issue affects Apache Airflow before 2.6.0.",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Our ranking: position 22 of 40, combined score 0.479",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 22 of 40, combined score 0.479",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score: 5.40; position 30 of 40",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "5.40; position 30 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads (30 days before disclosure): 7,690,384; position 10 of 40",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "7,690,384; position 10 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits (90 days before disclosure): 837; position 39 of 40",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "837; position 39 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release: 7; position 12 of 40",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "7; position 12 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories: 46; position 1 of 40",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "46; position 1 of 40",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 849,
+   "output_tokens": 1868
+  },
+  "C018": {
+   "summary": "Authlib before 1.3.1 allows HMAC verification of JWTs using any asymmetric public key when no algorithm is specified in jwt.decode. An attacker who can supply a JWT and omit the algorithm can bypass signature verification. This affects any application using Authlib versions <1.3.1 that calls jwt.decode without an explicit algorithm, and the case landed at position 18 of 40 because its high CVSS score, very high recent download count, and modest recent commit activity and age added to its combined score.",
+   "claims": [
+    {
+     "claim": "The bug allows HMAC verification with any asymmetric public key when no algorithm is specified in jwt.decode",
+     "source": "advisory",
+     "quote": "Unless an algorithm is specified in a jwt.decode call, HMAC verification is allowed with any asymmetric public key",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The issue exists in Authlib versions before 1.3.1",
+     "source": "advisory",
+     "quote": "Authlib before 1.3.1 has algorithm confusion with asymmetric public keys",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions are less than 1.3.1",
+     "source": "advisory",
+     "quote": "Affected versions: <1.3.1",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Ranking position and combined score",
+     "source": "signals",
+     "quote": "Our ranking: position 18 of 40, combined score 0.531",
+     "measure": "ranking",
+     "value": "position 18 of 40, combined score 0.531",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score and its contribution",
+     "source": "signals",
+     "quote": "CVSS base score: 7.40; ... adds 0.244 to the score",
+     "measure": "cvss",
+     "value": "7.40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads in the 30 days before disclosure and its contribution",
+     "source": "signals",
+     "quote": "Downloads (30 days before disclosure): 10,379,086; ... adds 0.137 to the score",
+     "measure": "downloads_30d",
+     "value": "10,379,086",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits in the 90 days before disclosure and its contribution",
+     "source": "signals",
+     "quote": "Commits (90 days before disclosure): 26; ... adds 0.064 to the score",
+     "measure": "commits_90d",
+     "value": "26",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release and its contribution",
+     "source": "signals",
+     "quote": "Days since last release: 5; ... adds 0.050 to the score",
+     "measure": "days_since_release",
+     "value": "5",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Number of earlier advisories and its contribution",
+     "source": "signals",
+     "quote": "Earlier advisories: 0; ... adds 0.036 to the score",
+     "measure": "prior_advisories",
+     "value": "0",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 802,
+   "output_tokens": 1386
+  },
+  "C019": {
+   "summary": "The vulnerability allows an attacker who can read or modify task metadata stored in a Celery backend to inject OS commands, potentially gaining further system access. Exploitation requires the attacker to gain access to or manipulate that backend metadata. It affects all installations of Celery versions prior to 5.2.2, which trust backend messages by default, and the scoring system placed it at rank 17 of 40 because its high CVSS score and large download count raise its priority, while many recent commits, a zero\u2011day gap since release, and only one prior advisory moderate the combined score to 0.545.",
+   "claims": [
+    {
+     "claim": "The vulnerability allows an attacker to trigger a stored command injection and potentially gain further access to the system",
+     "source": "advisory",
+     "quote": "they could trigger a stored command injection vulnerability and potentially gain further access to the system",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Exploitation requires the attacker to gain access to or manipulate the metadata within a celery backend",
+     "source": "advisory",
+     "quote": "Given that an attacker can gain access to, or somehow manipulate the metadata within a celery backend",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "It affects the package celery before 5.2.2",
+     "source": "advisory",
+     "quote": "This affects the package celery before 5.2.2",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Celery by default trusts the messages and metadata stored in backends",
+     "source": "advisory",
+     "quote": "by default trusts the messages and metadata stored in backends",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Our ranking: position 17 of 40, combined score 0.545",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 17 of 40, combined score 0.545",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score: 7.50; adds 0.301 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "7.50",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads (30 days before disclosure): 4,603,360; adds 0.107 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "4603360",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits (90 days before disclosure): 94; adds 0.034 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "94",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release: 0; adds 0.015 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "0",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories: 1; adds 0.088 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "1",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 848,
+   "output_tokens": 1389
+  },
+  "C020": {
+   "summary": "The vulnerability causes dbt\u2011core to write the Personal Access Token used for private\u2011repo pulls in cleartext to the `package-lock.yml` file. An attacker who can read that file can obtain the token and access the private repository. It affects installations of dbt\u2011core versions 1.7.0 up to but not including 1.7.3 that use a PAT for source retrieval. The scoring system ranked it near the bottom (position\u202f38 of\u202f40) because it has a low CVSS base score, a modest impact from download volume, recent release timing, few recent commits, and no prior advisories.",
+   "claims": [
+    {
+     "claim": "The bug writes a URL with the PAT in plaintext to the package\u2011lock.yml file",
+     "source": "advisory",
+     "quote": "write a URL with the PAT in plaintext to the `package-lock.yml` file",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The issue occurs when pulling source code from a private repository using a Personal Access Token (PAT)",
+     "source": "advisory",
+     "quote": "When used to pull source code from a private repository using a Personal Access Token (PAT)",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "An attacker needs access to the package\u2011lock.yml file to exploit the secret",
+     "source": "advisory",
+     "quote": "Remove any git URLs with plaintext secrets from `package-lock.yml` file(s) on servers, workstations, or in source control",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions are >=1.7.0 and <1.7.3",
+     "source": "advisory",
+     "quote": "Affected versions: >=1.7.0, <1.7.3",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score is 3.20",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "3.20",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads in the 30 days before disclosure are 7,398,324",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "7398324",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits in the 90 days before disclosure are 107",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "107",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release is 8",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "8",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories count is 0",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "0",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Ranking position is 38 of 40 with combined score 0.276",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 38 of 40, combined score 0.276",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 910,
+   "output_tokens": 1655
+  },
+  "C021": {
+   "summary": "The vulnerability lets a malicious dbt package silently override built\u2011in macros or materializations with attacker\u2011controlled code. An attacker only needs to publish a package that a user installs, and the issue affects projects using dbt\u2011core versions >=1.6.0 <1.6.14 or >=1.7.0 <1.7.14. The scoring placed this case at position 28 of 40 because its CVSS score is low (4.20) but the package is very popular (over 11\u202fmillion downloads), was disclosed shortly after a release (26 days), has several prior advisories (3) and few recent commits (117), resulting in a moderate combined score of 0.410.",
+   "claims": [
+    {
+     "claim": "When a user installs a package in dbt, it has the ability to override macros, materializations, and other core components of dbt.",
+     "source": "advisory",
+     "quote": "When a user installs a package in dbt, it has the ability to override macros, materializations, and other core components of dbt.",
+     "measure": "",
+     "value": "",
+     "supported": false,
+     "why": "quote not found in the advisory"
+    },
+    {
+     "claim": "a malicious package could potentially override these components with harmful code.",
+     "source": "advisory",
+     "quote": "a malicious package could potentially override these components with harmful code.",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions: >=1.6.0, <1.6.14; >=1.7.0, <1.7.14",
+     "source": "advisory",
+     "quote": "Affected versions: >=1.6.0, <1.6.14; >=1.7.0, <1.7.14",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Our ranking: position 28 of 40, combined score 0.410",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 28 of 40, combined score 0.410",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score: 4.20",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "4.20",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads (30 days before disclosure): 11,447,579",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "11,447,579",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release: 26",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "26",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories: 3",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "3",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits (90 days before disclosure): 117",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "117",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": false,
+   "input_tokens": 1259,
+   "output_tokens": 1905
+  },
+  "C022": {
+   "summary": "Versions of djangorestframework before 3.15.2 are vulnerable to a cross\u2011site scripting flaw in the break_long_headers template filter. The flaw arises because input is not properly sanitized before it is split and re\u2011joined with <br> tags, enabling XSS. The scoring system placed this advisory at position 20 of 40 with a combined score of 0.512, reflecting a CVSS base score of 6.10, very high recent download volume (9,548,743), a small number of recent commits (29), a short interval since the last release (6 days), and one prior advisory.",
+   "claims": [
+    {
+     "claim": "Cross-site scripting flaw in the break_long_headers template filter",
+     "source": "advisory",
+     "quote": "Cross-site Scripting (XSS) via the break_long_headers template filter",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions are less than 3.15.2",
+     "source": "advisory",
+     "quote": "Affected versions: <3.15.2",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Input is not properly sanitized before splitting and joining with <br> tags",
+     "source": "advisory",
+     "quote": "improper input sanitization before splitting and joining with <br> tags",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Our ranking: position 20 of 40, combined score 0.512",
+     "source": "signals",
+     "quote": "position 20 of 40, combined score 0.512",
+     "measure": "ranking",
+     "value": "position 20 of 40, combined score 0.512",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score is 6.10",
+     "source": "signals",
+     "quote": "CVSS base score: 6.10",
+     "measure": "cvss",
+     "value": "6.10",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads in the 30 days before disclosure are 9,548,743",
+     "source": "signals",
+     "quote": "Downloads (30 days before disclosure): 9,548,743",
+     "measure": "downloads_30d",
+     "value": "9,548,743",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits in the 90 days before disclosure are 29",
+     "source": "signals",
+     "quote": "Commits (90 days before disclosure): 29",
+     "measure": "commits_90d",
+     "value": "29",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release is 6",
+     "source": "signals",
+     "quote": "Days since last release: 6",
+     "measure": "days_since_release",
+     "value": "6",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories count is 1",
+     "source": "signals",
+     "quote": "Earlier advisories: 1",
+     "measure": "prior_advisories",
+     "value": "1",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 845,
+   "output_tokens": 3026
+  },
+  "C023": {
+   "summary": "The bug causes a memory leak when a request triggers a MatchInfoError while middleware is enabled. An attacker can exhaust a server\u2019s memory by sending hundreds of thousands to millions of such requests. The issue only impacts deployments that use any aiohttp.web middlewares. It was ranked 6th of 40 with a combined score of 0.652, driven by a CVSS 7.5, the highest recent download count, few recent commits, a short time since release, and many prior advisories.",
+   "claims": [
+    {
+     "claim": "A memory leak can occur when a request produces a `MatchInfoError`... due to the building of each `MatchInfoError` producing a unique cache entry",
+     "source": "advisory",
+     "quote": "A memory leak can occur when a request produces a `MatchInfoError`... due to the building of each `MatchInfoError` producing a unique cache entry",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "An attacker may be able to exhaust the memory resources of a server by sending a substantial number (100,000s to millions) of such requests",
+     "source": "advisory",
+     "quote": "An attacker may be able to exhaust the memory resources of a server by sending a substantial number (100,000s to millions) of such requests",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "If the user is making use of any middlewares with `aiohttp.web` then it is advisable to upgrade immediately",
+     "source": "advisory",
+     "quote": "If the user is making use of any middlewares with `aiohttp.web` then it is advisable to upgrade immediately",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Our ranking: position 6 of 40, combined score 0.652",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 6 of 40, combined score 0.652",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score: 7.50; position 13 of 40 ... adds 0.301 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "7.50; position 13 of 40; adds 0.301",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads (30 days before disclosure): 179,617,853; position 1 of 40 ... adds 0.167 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "179,617,853; position 1 of 40; adds 0.167",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits (90 days before disclosure): 1,010; position 40 of 40 ... adds 0.000 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "1,010; position 40 of 40; adds 0.000",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release: 3; position 21 of 40 ... adds 0.038 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "3; position 21 of 40; adds 0.038",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories: 12; position 6 of 40 ... adds 0.145 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "12; position 6 of 40; adds 0.145",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 919,
+   "output_tokens": 2463
+  },
+  "C024": {
+   "summary": "The vulnerability can leak session and other cookie values to Sentry, allowing anyone who can view Sentry issues to impersonate or elevate privileges in the affected application. The leak only happens when the SDK is configured with `sendDefaultPII=True`, a custom `SESSION_COOKIE_NAME` or `CSRF_COOKIE_NAME` is set, and the organization\u2019s data\u2011scrubbing feature is not enabled. It impacts projects using the Django integration of `sentry\u2011sdk` versions prior to 1.14.0, and the scoring system placed it at rank 13 of 40 (score\u202f0.634) because its CVSS of 7.60 and very high download count contributed the most to the priority, with smaller adjustments from recent commits, release age, and lack of prior advisories.",
+   "claims": [
+    {
+     "claim": "The vulnerability can leak session and other cookie values to Sentry",
+     "source": "advisory",
+     "quote": "leak sensitive cookies values, including the session cookie to Sentry",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Anyone who can view Sentry issues could impersonate or elevate privileges",
+     "source": "advisory",
+     "quote": "could then be used by someone with access to your Sentry issues to impersonate or escalate their privileges within your application",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Leak occurs only when sendDefaultPII=True, a custom SESSION_COOKIE_NAME or CSRF_COOKIE_NAME is set, and data scrubbing is not configured",
+     "source": "advisory",
+     "quote": "`sendDefaultPII` set to `True`... custom name for either ... cookie... not configured ... data scrubbing features",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "It affects projects using the Django integration of sentry-sdk versions earlier than 1.14.0",
+     "source": "advisory",
+     "quote": "Affected versions: <1.14.0",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Ranking position 13 of 40 with combined score 0.634",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 13 of 40, combined score 0.634",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score 7.60 adds 0.359 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "7.60; adds 0.359",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads 22,127,549 (position 5) adds 0.150 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "22,127,549; position 5; adds 0.150",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "86 commits (position 22) adds 0.038 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "86; position 22; adds 0.038",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "5 days since last release adds 0.050 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "5; adds 0.050",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "0 prior advisories adds 0.036 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "0; adds 0.036",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 1367,
+   "output_tokens": 2078
+  },
+  "C025": {
+   "summary": "The bug in Sentry\u2019s Python SDK <2.8.0 causes all environment variables to be passed to subprocesses even when the code supplies an empty `env={}` dictionary. An attacker who can cause the application to invoke a subprocess can read those variables, provided the Stdlib integration (enabled by default) is not disabled. This affects any project using sentry\u2011sdk versions <1.45.1 or \u22652.0.0a1 and <2.8.0 with the default integration. The scoring placed the case at rank 36 of 40 because its CVSS score is low (2.5) while the package is very popular (over 33\u202fmillion downloads) and other signals add modest weight, resulting in a combined score of 0.316.",
+   "claims": [
+    {
+     "claim": "the bug ... causes all environment variables to be passed to the subprocesses when `env={}` is set",
+     "source": "advisory",
+     "quote": "the bug ... causes **all environment variables** to be passed to the subprocesses when `env={}` is set",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Stdlib integration is enabled by default",
+     "source": "advisory",
+     "quote": "The Stdlib integration is enabled by default",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions: <1.45.1; >=2.0.0a1, <2.8.0",
+     "source": "advisory",
+     "quote": "Affected versions: <1.45.1; >=2.0.0a1, <2.8.0",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "ranking position 36 of 40 combined score 0.316",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 36 of 40, combined score 0.316",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score is 2.50",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "2.50",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads in the 30 days before disclosure are 33,584,319 (position 2 of 40)",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "33,584,319; position 2 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits in the 90 days before disclosure are 218 (position 33 of 40)",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "218; position 33 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release is 3 (position 21 of 40)",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "3; position 21 of 40",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories count is 1 (position 17 of 40)",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "1; position 17 of 40",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 1319,
+   "output_tokens": 2027
+  },
+  "C026": {
+   "summary": "The vulnerability lets an attacker bypass MindsDB\u2019s SSRF protection by using DNS rebinding to make a request that appears public but is redirected to a private address. Exploitation requires the attacker to control a domain that can be rebound, such as the example make-190.119.176.214-rebind-127.0.0.1-rr.1u.ms. All installations of MindsDB versions earlier than 23.12.4.2 are affected. The case was ranked 8th of 40 because it has a high CVSS score (9.30) and several prior advisories, while its download count, recent release and commit activity contributed smaller adjustments.",
+   "claims": [
+    {
+     "claim": "Bypass the SSRF protection on the whole website with DNS Rebinding.",
+     "source": "advisory",
+     "quote": "- Bypass the SSRF protection on the whole website with DNS Rebinding",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "DNS rebinding can change the resolved IP from a public address to a private one.",
+     "source": "advisory",
+     "quote": "initially resolved to `190.119.176.200` and the next DNS issue to `127.0.0.1`",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Exploitation uses a domain like make-190.119.176.214-rebind-127.0.0.1-rr.1u.ms.",
+     "source": "advisory",
+     "quote": "`make-190.119.176.214-rebind-127.0.0.1-rr.1u.ms`",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions are those less than 23.12.4.2.",
+     "source": "advisory",
+     "quote": "Affected versions: <23.12.4.2",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The ranking placed this case at position 8 of 40 with a combined score of 0.641.",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 8 of 40, combined score 0.641",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score is 9.30, contributing 0.423 to the score.",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "9.30; position 7 of 40; adds 0.423",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "There were 28,701 downloads in the 30 days before disclosure, adding 0.051.",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "28,701; position 28 of 40; adds 0.051",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "231 commits in the 90 days before disclosure added 0.009.",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "231; position 36 of 40; adds 0.009",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "2 days since last release added 0.034.",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "2; position 24 of 40; adds 0.034",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "7 earlier advisories added 0.124.",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "7; position 11 of 40; adds 0.124",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 1700,
+   "output_tokens": 1973
+  },
+  "C027": {
+   "summary": "The vulnerability allows an attacker to execute arbitrary Python code on the server. Exploitation requires the Microsoft SharePoint integration to be installed and the ability to issue a specially crafted INSERT query that contains Python code. It affects MindsDB installations version 23.10.5.0 up to but not including 24.7.4.1 that have the SharePoint integration enabled. The case ranks seventh of forty because its high CVSS score (8.80) and many prior advisories (16) drive most of its combined score, while its download count and recent release add smaller contributions.",
+   "claims": [
+    {
+     "claim": "code will be passed to an eval function and executed on the server",
+     "source": "advisory",
+     "quote": "code will be passed to an eval function and executed on the server",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "when the Microsoft SharePoint integration is installed on the server",
+     "source": "advisory",
+     "quote": "when the Microsoft SharePoint integration is installed on the server",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "If such a query is specially crafted to contain Python code and is run against the database, the code will be passed to an eval function",
+     "source": "advisory",
+     "quote": "If such a query is specially crafted to contain Python code and is run against the database, the code will be passed to an eval function",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions: >=23.10.5.0, <24.7.4.1",
+     "source": "advisory",
+     "quote": "Affected versions: >=23.10.5.0, <24.7.4.1",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "ranking position 7 of 40, combined score 0.650",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 7 of 40, combined score 0.650",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score 8.80",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "8.80",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "prior advisories 16",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "16",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "downloads (30 days before disclosure) 31,636",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "31,636",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "days since last release 1",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "1",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "commits (90 days before disclosure) 220",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "220",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 893,
+   "output_tokens": 2016
+  },
+  "C028": {
+   "summary": "An unauthenticated attacker can use the Admin Interface to trigger unlimited resource allocation, which may render the system unavailable. The flaw affects all nvflare versions earlier than 2.0.16. The scoring system placed this advisory at rank 29 of 40 with a combined score of 0.402 because the high CVSS base score of 7.5 contributed most of the weight, while low recent download numbers and other modest factors kept the overall priority lower.",
+   "claims": [
+    {
+     "claim": "An unauthenticated attacker can cause unlimited resource allocation leading to unavailability",
+     "source": "advisory",
+     "quote": "un-authorized attacker can cause Allocation of Resources Without Limits or Throttling, which may lead to cause system unavailable",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "All versions before 2.0.16 are affected",
+     "source": "advisory",
+     "quote": "All versions before 2.0.16 are affected",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Ranking position and combined score",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 29 of 40, combined score 0.402",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score and contribution",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "CVSS base score: 7.50; position 13 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.301 to the score",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Download count and contribution",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "Downloads (30 days before disclosure): 2,598; position 37 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.013 to the score",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Recent commit count and contribution",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "Commits (90 days before disclosure): 87; position 23 of 40 (1 = most urgent on this signal, lower raises priority); adds 0.036 to the score",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release and contribution",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "Days since last release: 0; position 26 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.015 to the score",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories count and contribution",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "Earlier advisories: 0; position 23 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.036 to the score",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 921,
+   "output_tokens": 1819
+  },
+  "C029": {
+   "summary": "NVFLARE\u2019s use of Pickle for deserialization may let an unprivileged network attacker cause remote code execution, denial\u2011of\u2011service, and compromise confidentiality and integrity. The attacker only needs to send crafted data over the network to a vulnerable instance. All installations running a version earlier than 2.1.4 are vulnerable. The case ranks fourth out of forty because its CVSS score of 9.80 contributes the largest share of the combined score, reinforced by recent release timing, prior advisories and modest download and commit activity.",
+   "claims": [
+    {
+     "claim": "deserialization of Untrusted Data due to Pickle usage may allow an unprivileged network attacker to cause Remote Code Execution, Denial Of Service, and Impact to both Confidentiality and Integrity",
+     "source": "advisory",
+     "quote": "may allow an unprivileged network attacker to cause Remote Code Execution, Denial Of Service, and Impact to both Confidentiality and Integrity",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "All versions before 2.1.4 are affected",
+     "source": "advisory",
+     "quote": "All versions before 2.1.4 are affected",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "ranking: position 4 of 40, combined score 0.693",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 4 of 40, combined score 0.693",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score: 9.80; position 1 of 40; adds 0.468 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "9.80; position 1 of 40; adds 0.468",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads (30 days before disclosure): 4,606; position 33 of 40; adds 0.030 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "4,606; position 33 of 40; adds 0.030",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Commits (90 days before disclosure): 98; position 26 of 40; adds 0.030 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "98; position 26 of 40; adds 0.030",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release: 6; position 13 of 40; adds 0.057 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "6; position 13 of 40; adds 0.057",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories: 3; position 13 of 40; adds 0.109 to the score",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "3; position 13 of 40; adds 0.109",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 996,
+   "output_tokens": 1844
+  },
+  "C030": {
+   "summary": "suricata-update before 1.0.0b1 deserializes YAML with yaml.load, allowing an attacker who can control the index.yaml file to execute arbitrary commands when the victim runs the \"suricata-update list-sources\" command. The exploit requires the attacker to supply a malicious YAML line such as a !!python/object/apply payload. Users of any version earlier than 1.0.0b1 who run list-sources are vulnerable. The case ranks 16th of 40 with a combined score of 0.553, driven by a high CVSS score (7.80) and factors like recent release age and activity, while low download volume adds little.",
+   "claims": [
+    {
+     "claim": "suricata-update uses the insecure `yaml.load()` function",
+     "source": "advisory",
+     "quote": "Suricata-Update uses the insecure `yaml.load()` function",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "code execution if yaml file contains malicious line",
+     "source": "advisory",
+     "quote": "Code will be executed if the yaml-file contains lines like: hello: !!python/object/apply:os.system ['ls -l > /tmp/output']",
+     "measure": "",
+     "value": "",
+     "supported": false,
+     "why": "quote not found in the advisory"
+    },
+    {
+     "claim": "vulnerable function can be triggered by \"suricata-update list-sources\"",
+     "source": "advisory",
+     "quote": "The vulnerable function can be triggered by \"suricata-update list-sources\"",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "locally stored index.yaml is loaded and malicious code gets executed",
+     "source": "advisory",
+     "quote": "The locally stored index.yaml will be loaded in this function and the malicious code gets executed",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "affected versions are less than 1.0.0b1",
+     "source": "advisory",
+     "quote": "Affected versions: <1.0.0b1",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "ranking position 16 of 40 with combined score 0.553",
+     "source": "signals",
+     "quote": "",
+     "measure": "ranking",
+     "value": "position 16 of 40, combined score 0.553",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score 7.80",
+     "source": "signals",
+     "quote": "",
+     "measure": "cvss",
+     "value": "7.80",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "downloads in 30 days before disclosure: 203",
+     "source": "signals",
+     "quote": "",
+     "measure": "downloads_30d",
+     "value": "203",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "commits in 90 days before disclosure: 20",
+     "source": "signals",
+     "quote": "",
+     "measure": "commits_90d",
+     "value": "20",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "days since last release: 88",
+     "source": "signals",
+     "quote": "",
+     "measure": "days_since_release",
+     "value": "88",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "earlier advisories: 0",
+     "source": "signals",
+     "quote": "",
+     "measure": "prior_advisories",
+     "value": "0",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": false,
+   "input_tokens": 865,
+   "output_tokens": 1626
+  },
+  "C036": {
+   "summary": "The pillow package versions >=5.2.0 and <8.3.2 allow a Regular Expression Denial of Service through the getrgb function. An attacker can trigger the issue by calling the getrgb function, affecting any application that uses these vulnerable versions. The scoring system placed this case at position 8 of 40 (combined score 0.641) because of a high CVSS score, very large recent download count, and many prior advisories, while low recent commit activity and a zero\u2011day gap modestly reduced its priority.",
+   "claims": [
+    {
+     "claim": "The package is vulnerable to Regular Expression Denial of Service via the getrgb function.",
+     "source": "advisory",
+     "quote": "vulnerable to Regular Expression Denial of Service (ReDoS) via the getrgb function",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Affected versions are >=5.2.0 and <8.3.2.",
+     "source": "advisory",
+     "quote": "Affected versions: >=5.2.0, <8.3.2",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The ranking placed this case at position 8 of 40 with a combined score of 0.641.",
+     "source": "signals",
+     "quote": "Our ranking: position 8 of 40, combined score 0.641",
+     "measure": "ranking",
+     "value": "position 8 of 40, combined score 0.641",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score is 7.50, adding 0.301 to the score.",
+     "source": "signals",
+     "quote": "CVSS base score: 7.50; position 13 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.301 to the score",
+     "measure": "cvss",
+     "value": "7.50",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Downloads in the 30 days before disclosure were 33,538,460, adding 0.158 to the score.",
+     "source": "signals",
+     "quote": "Downloads (30 days before disclosure): 33,538,460; position 3 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.158 to the score",
+     "measure": "downloads_30d",
+     "value": "33,538,460",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "There were 368 commits in the 90 days before disclosure, adding 0.004 to the score.",
+     "source": "signals",
+     "quote": "Commits (90 days before disclosure): 368; position 38 of 40 (1 = most urgent on this signal, lower raises priority); adds 0.004 to the score",
+     "measure": "commits_90d",
+     "value": "368",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release was 0, adding 0.015 to the score.",
+     "source": "signals",
+     "quote": "Days since last release: 0; position 26 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.015 to the score",
+     "measure": "days_since_release",
+     "value": "0",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Earlier advisories count is 42, adding 0.162 to the score.",
+     "source": "signals",
+     "quote": "Earlier advisories: 42; position 2 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.162 to the score",
+     "measure": "prior_advisories",
+     "value": "42",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 801,
+   "output_tokens": 1980
+  },
+  "C040": {
+   "summary": "Poetry versions before 1.1.9 on Windows can be tricked by an untrusted search path, causing the program to act unexpectedly when a user runs Poetry commands in a directory that contains malicious files. An attacker only needs to place malicious content in such a directory on a Windows machine where the victim runs Poetry. This affects any Windows user of Poetry older than 1.1.9. The scoring system ranked it third out of forty because it has a CVSS base score of 9.80 (the highest on that signal), a very high recent download count, modest recent commit activity, a short interval since the last release, and no earlier advisories, giving it a combined score of 0.708.",
+   "claims": [
+    {
+     "claim": "The bug causes the application to behave in unexpected ways when users execute Poetry commands in a directory containing malicious content.",
+     "source": "advisory",
+     "quote": "causes the application to behave in unexpected ways when users execute Poetry commands in a directory containing malicious content",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "The vulnerability occurs on Windows OS.",
+     "source": "advisory",
+     "quote": "This vulnerability occurs when the application is ran on Windows OS",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Poetry prior to v1.1.9 contains the untrusted search path flaw.",
+     "source": "advisory",
+     "quote": "Poetry prior to v1.1.9 was discovered to contain an untrusted search path",
+     "measure": "",
+     "value": "",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Ranking position and combined score.",
+     "source": "signals",
+     "quote": "Our ranking: position 3 of 40, combined score 0.708",
+     "measure": "ranking",
+     "value": "position 3 of 40, combined score 0.708",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "CVSS base score and its contribution.",
+     "source": "signals",
+     "quote": "CVSS base score: 9.80; position 1 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.468 to the score",
+     "measure": "cvss",
+     "value": "9.80; position 1 of 40; adds 0.468",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Recent download volume and its contribution.",
+     "source": "signals",
+     "quote": "Downloads (30 days before disclosure): 5,470,469; position 14 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.111 to the score",
+     "measure": "downloads_30d",
+     "value": "5,470,469; position 14 of 40; adds 0.111",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Recent commit activity and its contribution.",
+     "source": "signals",
+     "quote": "Commits (90 days before disclosure): 49; position 17 of 40 (1 = most urgent on this signal, lower raises priority); adds 0.049 to the score",
+     "measure": "commits_90d",
+     "value": "49; position 17 of 40; adds 0.049",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Days since last release and its contribution.",
+     "source": "signals",
+     "quote": "Days since last release: 4; position 19 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.044 to the score",
+     "measure": "days_since_release",
+     "value": "4; position 19 of 40; adds 0.044",
+     "supported": true,
+     "why": ""
+    },
+    {
+     "claim": "Number of earlier advisories and its contribution.",
+     "source": "signals",
+     "quote": "Earlier advisories: 0; position 23 of 40 (1 = most urgent on this signal, higher raises priority); adds 0.036 to the score",
+     "measure": "prior_advisories",
+     "value": "0; position 23 of 40; adds 0.036",
+     "supported": true,
+     "why": ""
+    }
+   ],
+   "numbers_not_in_evidence": [],
+   "verified": true,
+   "input_tokens": 849,
+   "output_tokens": 2218
+  }
+ }
+}

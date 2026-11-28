@@ -1,0 +1,10 @@
+case_id,reviewer,priority,impact,exploitability,exposure,confidence,notes
+C004,R1,4,5,4,4,2,
+C004,R2,3,2,5,3,3,"Unauthenticated attackers can identify valid usernames through login response timing, but the vulnerability does not directly bypass authentication. I would address it in a normal release unless the login endpoint is publicly exposed and vulnerable to sustained enumeration attempts."
+C008,R2,3,3,3,2,2,"A malicious Mach-O file can trigger a heap buffer overflow and denial of service when parsed by the vulnerable library. Exploitation requires processing a crafted file, so I would schedule the upgrade normally unless the application routinely processes untrusted binaries."
+C011,R1,3,5,3,1,2,
+C011,R2,5,4,4,2,3,"The storage overflow can let an attacker overwrite an ownership variable in an affected smart contract, potentially granting unauthorized control. Because deployed contracts can hold valuable assets and may be difficult to patch, I would immediately identify affected deployments and mitigate any exploitable contracts."
+C012,R1,2,2,2,2,2,
+C012,R2,3,3,2,2,2,"The compiler can repeatedly evaluate conditional loop iterators, leading to unexpected contract behavior when state changes inside the loop. The issue requires a specific coding pattern, so I would schedule the fix normally while reviewing whether any deployed contracts use affected expressions."
+C013,R1,4,4,4,4,2,
+C013,R2,4,4,4,4,3,"The Django admin login can bypass MFA when both affected components are enabled and the admin route is accessible. This undermines an important protection for privileged accounts, so I would prioritize upgrading or restricting the admin login this week."

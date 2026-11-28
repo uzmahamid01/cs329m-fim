@@ -1,0 +1,136 @@
+{
+  "exported_at": "2026-11-17",
+  "source": "team review page decisions",
+  "decisions": {
+    "C001": {
+      "status": "keep"
+    },
+    "C002": {
+      "status": "keep"
+    },
+    "C003": {
+      "status": "keep"
+    },
+    "C004": {
+      "status": "keep"
+    },
+    "C005": {
+      "status": "replace",
+      "replacement": "GHSA-v65g-f3cj-fjp4"
+    },
+    "C006": {
+      "status": "keep"
+    },
+    "C007": {
+      "status": "replace",
+      "replacement": "GHSA-mg3v-6m49-jhp3"
+    },
+    "C008": {
+      "status": "keep"
+    },
+    "C009": {
+      "status": "keep"
+    },
+    "C010": {
+      "status": "keep"
+    },
+    "C011": {
+      "status": "keep"
+    },
+    "C012": {
+      "status": "keep"
+    },
+    "C013": {
+      "status": "keep"
+    },
+    "C014": {
+      "status": "replace",
+      "replacement": "GHSA-j4v3-wwwx-5gqv"
+    },
+    "C015": {
+      "status": "keep"
+    },
+    "C016": {
+      "status": "replace",
+      "replacement": "GHSA-v4f4-23wc-99mh"
+    },
+    "C017": {
+      "status": "keep"
+    },
+    "C018": {
+      "status": "replace",
+      "replacement": "GHSA-5357-c2jx-v7qh"
+    },
+    "C019": {
+      "status": "keep"
+    },
+    "C020": {
+      "status": "keep"
+    },
+    "C021": {
+      "status": "keep"
+    },
+    "C022": {
+      "status": "keep"
+    },
+    "C023": {
+      "status": "replace",
+      "replacement": "GHSA-27mf-ghqm-j3j8"
+    },
+    "C024": {
+      "status": "keep"
+    },
+    "C025": {
+      "status": "keep"
+    },
+    "C026": {
+      "status": "keep"
+    },
+    "C027": {
+      "status": "keep"
+    },
+    "C028": {
+      "status": "keep"
+    },
+    "C029": {
+      "status": "keep"
+    },
+    "C030": {
+      "status": "keep"
+    },
+    "C031": {
+      "status": "keep"
+    },
+    "C032": {
+      "status": "keep"
+    },
+    "C033": {
+      "status": "keep"
+    },
+    "C034": {
+      "status": "replace",
+      "replacement": "GHSA-22jr-vc7j-g762"
+    },
+    "C035": {
+      "status": "replace",
+      "replacement": "GHSA-wgjv-9j3q-jhg8"
+    },
+    "C036": {
+      "status": "keep"
+    },
+    "C037": {
+      "status": "replace",
+      "replacement": "GHSA-vw27-fwjf-5qxm"
+    },
+    "C038": {
+      "status": "keep"
+    },
+    "C039": {
+      "status": "keep"
+    },
+    "C040": {
+      "status": "replace",
+      "replacement": "GHSA-xr2c-5w89-63pv"
+    }
+  }
+}
