@@ -10,7 +10,6 @@ Security tools now report vulnerabilities faster than maintainers can fix them, 
 
 | Document | What it is |
 | --- | --- |
-| [docs/REPORT.md](docs/REPORT.md) | The final report: background, method, signals, rubric, evaluation, results, decisions and trade-offs, limitations, future work |
 | [docs/RESULTS.md](docs/RESULTS.md) | Every result table, with the command that regenerates it |
 | [docs/PROPOSAL.md](docs/PROPOSAL.md) | The project proposal as submitted |
 
